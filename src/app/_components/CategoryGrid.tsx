@@ -17,7 +17,7 @@ interface CategoryGridProps {
   categories: CategoryGridItem[];
   /** Number of leading images to load eagerly (above the fold). */
   priorityCount?: number;
-  /** Tiles per row on phones: 3 (compact, home) or 2 (larger, /categories). */
+  /** Tiles per row on phones (default 2). */
   mobileColumns?: 2 | 3;
 }
 
@@ -25,7 +25,7 @@ interface CategoryGridProps {
 export default function CategoryGrid({
   categories,
   priorityCount = 6,
-  mobileColumns = 3,
+  mobileColumns = 2,
 }: CategoryGridProps) {
   const two = mobileColumns === 2;
   const topLevel = categories.filter((c) => !c?.isSubcategory);
