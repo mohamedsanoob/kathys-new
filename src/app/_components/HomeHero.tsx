@@ -10,7 +10,7 @@ export default function HomeHero() {
       <div className="relative w-full aspect-[4/5] sm:aspect-[16/10] lg:aspect-auto lg:h-[min(78vh,760px)] overflow-hidden bg-stone-200">
         <Image
           src={greenKurta}
-          alt="Woman in a bottle-green kurta with gold sequin yoke and butti print, standing before rails of kurtis at the Kathy's store"
+          alt="Woman in a bottle-green kurta with a gold sequin yoke, standing in front of rails of kurtis at Kathy's Clothing Store"
           fill
           priority
           placeholder="blur"
@@ -21,13 +21,13 @@ export default function HomeHero() {
 
       <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
         <h1 className="lg:col-span-7 text-ink font-light tracking-[-0.01em] leading-[1.08] text-[2.25rem] sm:text-5xl xl:text-[3.75rem] max-w-[16ch]">
-          Ethnic wear, picked by hand in Kochi and Alappuzha
+          Ethnic and casual wear from Alappuzha and Kochi
         </h1>
         <div className="lg:col-span-5">
           <p className="text-mist text-base md:text-lg leading-relaxed max-w-[34rem]">
-            Kurtis, salwar suits, sarees, nighties and kidswear. Everything
-            here hangs on the rails in our two stores. Order online, or come
-            in and try it on.
+            Kurtis, salwar sets, sarees, block-printed fabrics, nightwear,
+            baby frocks and home linen. Order online for delivery across
+            India, or visit either of our stores.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link

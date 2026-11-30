@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Jost } from "next/font/google";
 import "./globals.css";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/site";
 import { AuthProvider } from "@/context/AuthContext";
 import { ScrollProvider } from "@/context/ScrollContext";
 import { ToastContainer } from "react-toastify";
@@ -18,8 +19,36 @@ import CampaignAttributionTracker from "./_components/CampaignAttribution";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
-  title: "Kathy's - Shop the Latest Collections",
-  description: "Discover premium fashion collections at Kathy's",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Kathy's Clothing Store | Kurtis, Salwars, Sarees & Fabrics in Alappuzha and Kochi",
+    template: "%s | Kathy's Clothing Store",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    url: "/",
+    title: "Kathy's Clothing Store",
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/home/green-kurta-wide.jpg",
+        width: 2400,
+        height: 1350,
+        alt: "Inside the Kathy's Clothing Store, with rails of kurtis",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kathy's Clothing Store",
+    description: SITE_DESCRIPTION,
+    images: ["/home/green-kurta-wide.jpg"],
+  },
 };
 
 const jost = Jost({

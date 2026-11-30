@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { CONTACT, SITE_NAME, SITE_URL, SOCIALS, STORES } from "@/lib/site";
 import Collections from "./_components/Collections";
 import Footer from "./_components/Footer";
 import HomeHero from "./_components/HomeHero";
@@ -112,9 +113,48 @@ async function HomeCollections() {
   return <Collections initialData={collections} />;
 }
 
+// Structured data so search engines can show both stores. Only published
+// facts (see lib/site.ts) — no opening hours, since listings disagree.
+const storesJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#org`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/kathys-logo.webp`,
+      email: CONTACT.email,
+      sameAs: Object.values(SOCIALS),
+    },
+    ...STORES.map((store) => ({
+      "@type": "ClothingStore",
+      name: `${SITE_NAME}, ${store.city}`,
+      parentOrganization: { "@id": `${SITE_URL}/#org` },
+      url: SITE_URL,
+      image: `${SITE_URL}/home/green-kurta-wide.jpg`,
+      telephone: CONTACT.phones.map((p) => p.tel),
+      email: CONTACT.email,
+      hasMap: store.map,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: store.street,
+        addressLocality: store.city,
+        addressRegion: "Kerala",
+        postalCode: store.postalCode,
+        addressCountry: "IN",
+      },
+    })),
+  ],
+};
+
 export default function Home() {
   return (
     <div className="relative w-full overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(storesJsonLd) }}
+      />
       <HomeHero />
       <Suspense fallback={<CategoriesSkeleton />}>
         <HomeCategories />

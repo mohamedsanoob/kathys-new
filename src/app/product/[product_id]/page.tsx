@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
+import { titleCase } from "@/lib/format";
 import { notFound } from "next/navigation";
 import { getProductByIdServer, getRelatedProductsServer } from "@/lib/queries";
 import ProductClient from "./_components/ProductClient";
@@ -43,6 +45,41 @@ async function RelatedProductsSection({
   return (
     <RelatedProducts categories={categories} initialProducts={filtered} />
   );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ product_id: string }>;
+}): Promise<Metadata> {
+  const { product_id } = await params;
+  // Same cached lookup the page uses, so this adds no extra Firestore read.
+  const product = await getProductByIdServer(product_id).catch(() => null);
+  if (!product) return { title: "Product not found" };
+
+  const name = titleCase(product.productName);
+  const price = product.productDiscountedPrice || product.productPrice;
+  const plain = (product.description || "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const description = (
+    plain ? `${titleCase(plain)}. ` : ""
+  ) + `${price ? `₹${price.toLocaleString("en-IN")} at ` : "At "}Kathy's Clothing Store, Alappuzha and Kochi. Delivery across India.`;
+
+  return {
+    title: name,
+    description: description.slice(0, 300),
+    alternates: { canonical: `/product/${product_id}` },
+    openGraph: {
+      type: "website",
+      title: name,
+      description: description.slice(0, 300),
+      url: `/product/${product_id}`,
+      images: product.images?.[0] ? [{ url: product.images[0], alt: name }] : undefined,
+    },
+  };
 }
 
 export default async function ProductPage({

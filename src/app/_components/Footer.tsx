@@ -1,22 +1,6 @@
 import { Facebook, Instagram, Youtube } from "lucide-react";
 import Link from "next/link";
-
-const stores = [
-  {
-    city: "Alappuzha",
-    lines: ["Kiran Complex, Vazhichery", "Near Premier Supermarket", "Alappuzha"],
-    map: "https://maps.app.goo.gl/rY8hqpswuh7i3u6cA?g_st=ic",
-  },
-  {
-    city: "Kochi",
-    lines: [
-      "Thirunilath Building, Geethanjali Junction",
-      "Vyttila–Palarivattom Bypass",
-      "Kochi",
-    ],
-    map: "https://maps.app.goo.gl/Yh3jGaKwR92BF4EB8?g_st=icd",
-  },
-];
+import { CONTACT, SOCIALS, STORES, whatsappLink } from "@/lib/site";
 
 const shopLinks = [
   { href: "/categories", label: "All categories" },
@@ -33,9 +17,9 @@ const helpLinks = [
 ];
 
 const socials = [
-  { href: "https://www.instagram.com/kathysclothingstore", label: "Instagram", Icon: Instagram },
-  { href: "https://www.facebook.com/kathysclothingstore/", label: "Facebook", Icon: Facebook },
-  { href: "https://youtube.com/@kathysclothingstore", label: "YouTube", Icon: Youtube },
+  { href: SOCIALS.instagram, label: "Instagram", Icon: Instagram },
+  { href: SOCIALS.facebook, label: "Facebook", Icon: Facebook },
+  { href: SOCIALS.youtube, label: "YouTube", Icon: Youtube },
 ];
 
 const linkClass =
@@ -52,12 +36,12 @@ const Footer = () => {
               Need help with a size or style?
             </p>
             <p className="mt-2 text-[#e6d8c6]">
-              Call or WhatsApp us, 10am to 7pm.
+              Call or WhatsApp us, {CONTACT.hours}.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a
-              href="https://wa.me/919074912348"
+              href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center h-12 px-6 bg-[#f4ece2] text-walnut-deep text-[15px] hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zari"
@@ -65,10 +49,10 @@ const Footer = () => {
               WhatsApp us
             </a>
             <a
-              href="tel:+919074912348"
+              href={`tel:${CONTACT.phones[0].tel}`}
               className="inline-flex items-center h-12 px-6 border border-[#f4ece2]/50 text-white text-[15px] hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zari"
             >
-              +91 90749 12348
+              Call {CONTACT.phones[0].display}
             </a>
           </div>
         </div>
@@ -86,8 +70,8 @@ const Footer = () => {
                 Clothing Store
               </p>
               <p className="mt-6 max-w-[30ch] leading-relaxed">
-                Ethnic wear for women and kids, from our stores in Alappuzha
-                and Kochi.
+                Ethnic and casual wear, fabrics and home linen from our stores
+                in Alappuzha and Kochi. Stitching available.
               </p>
               <ul className="mt-6 flex gap-2">
                 {socials.map(({ href, label, Icon }) => (
@@ -136,7 +120,7 @@ const Footer = () => {
               id="stores"
               className="col-span-2 lg:col-span-4 scroll-mt-6 grid grid-cols-1 sm:grid-cols-2 gap-8"
             >
-              {stores.map((s) => (
+              {STORES.map((s) => (
                 <div key={s.city}>
                   <h2 className="text-white text-[15px] mb-4">{s.city} store</h2>
                   <address className="not-italic text-[15px] leading-relaxed">
@@ -156,22 +140,31 @@ const Footer = () => {
                   </a>
                 </div>
               ))}
-              <p className="sm:col-span-2 text-[15px]">
-                Phone:{" "}
-                <a href="tel:+917736491677" className={linkClass}>
-                  77364 91677
-                </a>
-                {" / "}
-                <a href="tel:+919074912348" className={linkClass}>
-                  90749 12348
-                </a>
-              </p>
+              <div className="sm:col-span-2 text-[15px] space-y-1">
+                <p>
+                  Phone:{" "}
+                  {CONTACT.phones.map((p, i) => (
+                    <span key={p.tel}>
+                      {i > 0 && " / "}
+                      <a href={`tel:${p.tel}`} className={linkClass}>
+                        {p.display}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+                <p>
+                  Email:{" "}
+                  <a href={`mailto:${CONTACT.email}`} className={linkClass}>
+                    {CONTACT.email}
+                  </a>
+                </p>
+              </div>
             </div>
           </div>
 
           <div className="mt-14 pt-6 border-t border-oak/20 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-[13px] text-[#a8988a]">
             <p>&copy; {new Date().getFullYear()} Kathy&apos;s Clothing Store</p>
-            <p>Delivery across India in 3 to 5 days. Secure payments by Razorpay.</p>
+            <p>Delivery across India in 3 to 5 business days. Secure payments by Razorpay.</p>
           </div>
         </div>
       </div>

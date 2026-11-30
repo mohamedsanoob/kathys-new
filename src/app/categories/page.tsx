@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import AdBanner from "../_components/AdBanner";
 import CategoryGrid, { type CategoryGridItem } from "../_components/CategoryGrid";
 import { getAllCategoriesServer } from "@/lib/queries";
@@ -5,6 +6,18 @@ import { getAllCategoriesServer } from "@/lib/queries";
 // Rendered on the server (cached 5 min in getAllCategoriesServer); loading.tsx
 // shows the skeleton meanwhile. Dynamic so the build doesn't need Firebase creds.
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Shop by category",
+  description:
+    "Browse kurtis, salwar sets, sarees, fabrics, nightwear, kidswear, dupattas and bedsheets from Kathy's Clothing Store, Alappuzha and Kochi.",
+  alternates: { canonical: "/categories" },
+  openGraph: {
+    title: "Shop by category | Kathy's Clothing Store",
+    url: "/categories",
+    images: ["/home/green-kurta-wide.jpg"],
+  },
+};
 
 export default async function CategoriesPage() {
   let categories: CategoryGridItem[] = [];

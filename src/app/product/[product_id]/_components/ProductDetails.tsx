@@ -1,6 +1,7 @@
 "use client";
 import { Heart, Share, X, Loader2, MessageCircle, Truck, Store } from "lucide-react";
 import { titleCase, formatINR } from "@/lib/format";
+import { whatsappLink } from "@/lib/site";
 import { useState, useCallback, useEffect } from "react";
 import { addProductToCart, getCartProducts, addProductToBuyNowCart } from "@/actions/actions";
 import { useRouter } from "next/navigation";
@@ -735,9 +736,9 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
       </div>
 
       <a
-        href={`https://wa.me/919074912348?text=${encodeURIComponent(
+        href={whatsappLink(
           `Hi Kathy's, I'd like to know more about ${titleCase(product.productName)}${pageUrl ? ` (${pageUrl})` : ""}`
-        )}`}
+        )}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-4 inline-flex items-center gap-2 text-[15px] text-ink underline underline-offset-[6px] decoration-ink/30 hover:decoration-ink"
@@ -749,12 +750,12 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
       <ul className="mt-7 border-y border-ink/10 divide-y divide-ink/10 text-sm">
         <li className="flex items-start gap-3 py-3.5">
           <Truck className="h-[18px] w-[18px] mt-0.5 shrink-0 text-mist" strokeWidth={1.5} aria-hidden />
-          <span className="text-ink">Delivery across India in 3 to 5 days</span>
+          <span className="text-ink">Dispatched in 1 to 2 business days, delivered across India in 3 to 5</span>
         </li>
         <li className="flex items-start gap-3 py-3.5">
           <Store className="h-[18px] w-[18px] mt-0.5 shrink-0 text-mist" strokeWidth={1.5} aria-hidden />
           <span className="text-ink">
-            Want to see it first? Visit us in Alappuzha or Kochi.
+            Size and colour exchanges within 7 days. Or see it first at our Alappuzha or Kochi store.
           </span>
         </li>
       </ul>
