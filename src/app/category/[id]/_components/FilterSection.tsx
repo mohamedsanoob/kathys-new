@@ -32,6 +32,9 @@ const FilterSection = ({
     initialFacets?.price.maxPrice ?? 100,
   ]);
   const [value, setValue] = useState<[number, number]>([0, 100]);
+  // Until real facets arrive the 0–100 placeholder range is meaningless —
+  // hide it and block Apply so shoppers can't filter on it.
+  const [pricesReady, setPricesReady] = useState<boolean>(!!initialFacets);
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const router = useRouter();
@@ -70,6 +73,7 @@ const FilterSection = ({
         setFilterSizes(facets.sizes);
         setPriceRange([min, max]);
         applyUrlParams(min, max);
+        setPricesReady(true);
       } catch (error) {
         console.error("Error fetching filter data:", error);
       }
@@ -152,8 +156,8 @@ const FilterSection = ({
   return (
     <>
       {/* Desktop Filter Section */}
-      <div className="hidden md:block w-full md:w-1/4 pr-6">
-        <div className="sticky space-y-8">
+      <div className="hidden md:block w-full md:w-[220px] lg:w-[240px] shrink-0">
+        <div className="sticky top-4 space-y-8">
           {/* Price Filter - Always shown */}
           <motion.div 
             initial={{ opacity: 0, y: 10 }}
@@ -161,27 +165,29 @@ const FilterSection = ({
             transition={{ duration: 0.3 }}
             className="space-y-4"
           >
-            <h3 className="font-semibold text-lg text-gray-900">Filter by Price</h3>
+            <h3 className="text-[15px] font-medium text-ink">Filter by Price</h3>
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <p className="text-gray-600">
-                  Price: ₹{value[0]} - ₹{value[1]}
+                <p className="text-mist text-sm">
+                  {pricesReady ? `₹${value[0]} – ₹${value[1]}` : "Loading prices…"}
                 </p>
                 <motion.button
                   whileTap={{ scale: 0.95 }}
                   onClick={handlePriceFilter}
-                  className="bg-gray-100 hover:bg-gray-200 py-1 px-3 text-sm rounded transition-colors"
+                  disabled={!pricesReady}
+                  className="border border-ink/20 hover:border-ink py-1 px-3 text-sm transition-colors disabled:opacity-40"
                 >
                   Apply
                 </motion.button>
               </div>
               <Slider
                 value={value}
+                disabled={!pricesReady}
                 onChange={handleChange}
                 min={priceRange[0]}
                 max={priceRange[1]}
                 sx={{
-                  color: "#10B981",
+                  color: "#1d1b1a",
                   "& .MuiSlider-thumb": { width: 16, height: 16 },
                   "& .MuiSlider-rail": { height: 2 },
                   "& .MuiSlider-track": { height: 2 },
@@ -198,7 +204,7 @@ const FilterSection = ({
               transition={{ duration: 0.3, delay: 0.1 }}
               className="space-y-4"
             >
-              <h3 className="font-semibold text-lg text-gray-900">Filter by Color</h3>
+              <h3 className="text-[15px] font-medium text-ink">Filter by Color</h3>
               <div className="grid grid-cols-1 gap-3">
                 {filterColors.map((color, index) => (
                   <motion.button
@@ -235,7 +241,7 @@ const FilterSection = ({
               transition={{ duration: 0.3, delay: 0.2 }}
               className="space-y-4"
             >
-              <h3 className="font-semibold text-lg text-gray-900">Filter by Size</h3>
+              <h3 className="text-[15px] font-medium text-ink">Filter by Size</h3>
               <div className="grid grid-cols-1 gap-3">
                 {filterSizes.map((sizeItem, index) => (
                   <motion.div
@@ -309,27 +315,29 @@ const FilterSection = ({
                     transition={{ delay: 0.1 }}
                     className="space-y-3"
                   >
-                    <h3 className="font-semibold text-gray-900">Filter by Price</h3>
+                    <h3 className="text-[15px] font-medium text-ink">Filter by Price</h3>
                     <div className="space-y-4">
                       <div className="flex justify-between items-center font-medium text-sm">
                         <p className="text-gray-500">
-                          Price: <span className="text-black">₹{value[0]} - ₹{value[1]}</span>
+                          <span className="text-ink">{pricesReady ? `₹${value[0]} – ₹${value[1]}` : "Loading prices…"}</span>
                         </p>
                         <motion.button
                           whileTap={{ scale: 0.95 }}
                           onClick={handlePriceFilter}
-                          className="bg-gray-100 hover:bg-gray-200 py-1 px-3 text-sm transition-colors rounded"
+                  disabled={!pricesReady}
+                          className="border border-ink/20 hover:border-ink py-1 px-3 text-sm transition-colors disabled:opacity-40"
                         >
                           Apply
                         </motion.button>
                       </div>
                       <Slider
                         value={value}
+                        disabled={!pricesReady}
                         onChange={handleChange}
                         min={priceRange[0]}
                         max={priceRange[1]}
                         sx={{
-                          color: "#10B981",
+                          color: "#1d1b1a",
                           "& .MuiSlider-thumb": { width: 16, height: 16 },
                           "& .MuiSlider-rail": { height: 2 },
                           "& .MuiSlider-track": { height: 2 },
@@ -346,7 +354,7 @@ const FilterSection = ({
                       transition={{ delay: 0.2 }}
                       className="space-y-3"
                     >
-                      <h3 className="font-semibold text-gray-900">Filter by Color</h3>
+                      <h3 className="text-[15px] font-medium text-ink">Filter by Color</h3>
                       <div className="grid grid-cols-1 gap-3">
                         {filterColors.map((color, index) => (
                           <motion.button
@@ -384,7 +392,7 @@ const FilterSection = ({
                       transition={{ delay: 0.3 }}
                       className="space-y-3"
                     >
-                      <h3 className="font-semibold text-gray-900">Filter by Size</h3>
+                      <h3 className="text-[15px] font-medium text-ink">Filter by Size</h3>
                       <div className="grid grid-cols-1 gap-3">
                         {filterSizes.map((sizeItem, index) => (
                           <motion.div

@@ -103,7 +103,7 @@ const ProductListItem = ({
           <Link
             href={outOfStock ? '#' : "/product/" + product.id}
             className={`hidden md:block text-white font-medium px-4 md:px-8 py-2 w-fit transition-colors ${
-              outOfStock ? 'bg-gray-400 cursor-not-allowed' : 'bg-green-900 hover:bg-green-800'
+              outOfStock ? 'bg-gray-400 cursor-not-allowed' : 'bg-ink hover:bg-walnut'
             }`}
             aria-disabled={outOfStock}
           >

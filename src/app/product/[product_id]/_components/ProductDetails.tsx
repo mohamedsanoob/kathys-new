@@ -1,5 +1,6 @@
 "use client";
-import { Heart, Share, X, Loader2 } from "lucide-react";
+import { Heart, Share, X, Loader2, MessageCircle, Truck, Store } from "lucide-react";
+import { titleCase, formatINR } from "@/lib/format";
 import { useState, useCallback, useEffect } from "react";
 import { addProductToCart, getCartProducts, addProductToBuyNowCart } from "@/actions/actions";
 import { useRouter } from "next/navigation";
@@ -92,6 +93,12 @@ const ProductDetails = ({ product }: { product: Product }) => {
   const [hasVariants, setHasVariants] = useState(false);
 const [showPhoneAuth, setShowPhoneAuth] = useState(false);
   const [isWishlistLoading, setIsWishlistLoading] = useState(false);
+  // Absolute page URL for the WhatsApp enquiry (set after mount to avoid a
+  // hydration mismatch).
+  const [pageUrl, setPageUrl] = useState("");
+  useEffect(() => {
+    setPageUrl(window.location.href);
+  }, []);
   const [isInWishlist, setIsInWishlist] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const { currentUser } = useAuth();
@@ -439,7 +446,7 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
         <div className="space-y-4">
           <button
             onClick={shareOnWhatsApp}
-            className="w-full flex items-center justify-center gap-2 bg-[#1e6553] text-white py-2 px-4 rounded  transition-colors"
+            className="w-full flex items-center justify-center gap-2 bg-ink text-white py-2 px-4 hover:bg-walnut transition-colors"
           >
    
             Share via WhatsApp
@@ -482,34 +489,37 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
 
 
   return (
-    <div className="w-full lg:w-[55%] px-4 lg:px-8">
-      <h1 className="text-2xl md:text-3xl font-semibold text-gray-900 mb-3">
-        {product.productName}
+    <div className="w-full">
+      <h1 className="text-ink font-light text-[1.75rem] md:text-[2.25rem] leading-[1.15]">
+        {titleCase(product.productName)}
       </h1>
 
-      <div className="flex items-center gap-4 mb-4">
-        <p className="text-xl font-bold text-gray-900">
-          ₹
-          {(
-            selectedVariant?.discountedPrice || product.productDiscountedPrice
-          ).toFixed(2)}
-        </p>
-        {(selectedVariant?.price || product.productPrice) >
-          (selectedVariant?.discountedPrice ||
-            product.productDiscountedPrice) && (
-          <p className="text-lg line-through text-gray-500">
-            ₹{(selectedVariant?.price || product.productPrice).toFixed(2)}
-          </p>
-        )}
-      </div>
+      {(() => {
+        const sale = selectedVariant?.discountedPrice || product.productDiscountedPrice;
+        const mrp = selectedVariant?.price || product.productPrice;
+        const off = mrp > sale ? Math.round(((mrp - sale) / mrp) * 100) : 0;
+        return (
+          <div className="mt-4 mb-7 flex items-baseline flex-wrap gap-x-3 gap-y-1">
+            <p className={`text-[1.375rem] ${off ? "text-rani" : "text-ink"}`}>
+              {formatINR(sale)}
+            </p>
+            {off > 0 && (
+              <>
+                <p className="text-base text-mist line-through">{formatINR(mrp)}</p>
+                <p className="text-sm text-rani">{off}% off</p>
+              </>
+            )}
+          </div>
+        );
+      })()}
 
       {hasVariants && product.variants && (
-        <div className="space-y-6 mb-6">
+        <div className="space-y-6 mb-6 pt-6 border-t border-ink/10">
           {product.variants.map((variant) => (
             <div key={variant.optionName} className="space-y-2">
-              <h3 className="font-medium text-gray-900 capitalize">
+              <h3 className="text-[15px] text-mist">
                 {variant.optionName}:{" "}
-                <span className="text-gray-700">
+                <span className="text-ink">
                   {selectedOptions[variant.optionName] || "Select"}
                 </span>
               </h3>
@@ -528,7 +538,7 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
                         }
                         className={`w-10 h-10 rounded-full border-2 flex items-center justify-center transition-all ${
                           selectedOptions[variant.optionName] === valueObj.name
-                            ? "border-[#1e6553] ring-1 ring-[#1e6553]"
+                            ? "border-ink ring-1 ring-ink"
                             : "border-gray-200 hover:border-gray-300"
                         }`}
                         aria-label={`Select color ${valueObj.name}`}
@@ -548,10 +558,11 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
                       onClick={() =>
                         handleOptionClick(variant.optionName, valueObj.name)
                       }
-                      className={`px-4 py-2 rounded-md border text-sm font-medium transition-all ${
+                      aria-pressed={selectedOptions[variant.optionName] === valueObj.name}
+                      className={`h-11 min-w-[3rem] px-4 border text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                         selectedOptions[variant.optionName] === valueObj.name
-                          ? "bg-[#1e6553] text-white border-[#1e6553]"
-                          : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+                          ? "bg-ink text-white border-ink"
+                          : "bg-white text-ink border-ink/20 hover:border-ink"
                       }`}
                     >
                       {valueObj.name}
@@ -565,7 +576,7 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
           {Object.keys(selectedOptions).length > 0 && (
             <button
               onClick={handleClearOptions}
-              className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition-colors"
+              className="flex items-center gap-1 text-sm text-mist hover:text-ink transition-colors"
             >
               <X className="w-4 h-4" /> Clear selection
             </button>
@@ -574,7 +585,7 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
       )}
 
 
-      <div className="flex gap-6 mb-6 mt-6">
+      <div className="flex gap-6 mb-6">
   <button
           className="flex items-center gap-2 transition-colors"
           onClick={handleAddToWishlist}
@@ -585,13 +596,13 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
           ) : (
             <Heart
               className={`w-5 h-5 ${
-                isInWishlist ? "fill-[#1e6553] text-[#1e6553]" : "text-gray-600"
+                isInWishlist ? "fill-rani text-rani" : "text-ink"
               }`}
             />
           )}
           <span
             className={`text-sm ${
-              isInWishlist ? "text-[#1e6553]" : "text-gray-600"     }`}
+              isInWishlist ? "text-rani" : "text-ink"     }`}
           >
             {isInWishlist ? "In Wishlist" : "Add to Wishlist"}
           </span>
@@ -599,7 +610,7 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
 
      <button 
           onClick={handleShare}
-          className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
+          className="flex items-center gap-2 text-ink hover:text-walnut transition-colors"
         >
           <Share className="w-5 h-5" />
           <span className="text-sm">Share</span>
@@ -609,33 +620,39 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
 
       {selectedVariant && (
         <div className="mb-6">
-          <div
-            className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
-              selectedVariant.inventory > 0
-                ? "bg-green-100 text-green-800"
-                : "bg-red-100 text-red-800"
-            }`}
-          >
-            {selectedVariant.inventory > 0 ? "In Stock" : "Out of Stock"}
-            {selectedVariant.inventory > 0 && (
-              <span className="ml-1">
-                ({selectedVariant.inventory} available)
-              </span>
-            )}
-          </div>
+          <p className="flex items-center gap-2 text-sm">
+            <span
+              aria-hidden
+              className={`h-2 w-2 rounded-full ${
+                selectedVariant.inventory <= 0
+                  ? "bg-stone-400"
+                  : selectedVariant.inventory <= 3
+                  ? "bg-amber-500"
+                  : "bg-emerald-600"
+              }`}
+            />
+            <span className={selectedVariant.inventory > 0 ? "text-ink" : "text-mist"}>
+              {selectedVariant.inventory <= 0
+                ? "Sold out in this option"
+                : selectedVariant.inventory <= 3
+                ? `Only ${selectedVariant.inventory} left`
+                : "In stock"}
+            </span>
+          </p>
 
           {selectedVariant.inventory > 0 && (
             <div className="mt-4">
-              <span className="font-medium text-gray-900">Quantity:</span>
-              <div className="flex items-center border border-gray-300 overflow-hidden h-12 justify-center w-fit mt-2">
+              <span className="text-[15px] text-mist">Quantity</span>
+              <div className="flex items-center border border-ink/20 overflow-hidden h-11 justify-center w-fit mt-2">
                 <button
                   onClick={decrease}
                   disabled={productCount <= 1}
-                  className="w-12 h-full flex items-center justify-center text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  aria-label="Decrease quantity"
+                  className="w-11 h-full flex items-center justify-center text-ink hover:bg-stone-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
                   −
                 </button>
-                <span className="w-12 text-center font-medium text-gray-900 flex items-center justify-center">
+                <span className="w-10 text-center text-ink flex items-center justify-center" aria-live="polite">
                   {productCount}
                 </span>
                 <button
@@ -643,7 +660,8 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
                   disabled={
                     productCount + existingCartQty >= selectedVariant.inventory
                   }
-                  className="w-12 h-full flex items-center justify-center text-gray-600 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  aria-label="Increase quantity"
+                  className="w-11 h-full flex items-center justify-center text-ink hover:bg-stone-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
                   +
                 </button>
@@ -653,8 +671,8 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
         </div>
       )}
 
-      <div className="w-full bg-white md:bg-transparent p-4 md:p-0 shadow-lg md:shadow-none fixed md:static bottom-0 left-0 right-0 z-10 md:border-none">
-        <div className="flex gap-4 max-w-4xl mx-auto">
+      <div className="w-full bg-white md:bg-transparent px-4 py-3 md:p-0 border-t border-ink/10 md:border-none fixed md:static bottom-0 left-0 right-0 z-10">
+        <div className="flex gap-3">
           <button
             onClick={handleAddToCart}
             disabled={
@@ -663,13 +681,13 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
               isLoading || isBuyNowLoading ||
               productCount === 0
             }
-            className={`w-full h-12 font-medium flex items-center justify-center gap-2 transition-colors ${
+            className={`w-full h-12 text-[15px] tracking-wide flex items-center justify-center gap-2 transition-colors ${
               !selectedVariant ||
               productCount + existingCartQty > selectedVariant.inventory ||
               isLoading || isBuyNowLoading ||
               productCount === 0
-                ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                : "bg-black text-white hover:bg-gray-800"
+                ? "bg-stone-200 text-mist cursor-not-allowed"
+                : "bg-ink text-white hover:bg-walnut"
             }`}
           >
             {isLoading ? (
@@ -678,7 +696,7 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
                 <span>Adding...</span>
               </>
             ) : (
-              <span>Add to Cart</span>
+              <span>Add to cart</span>
             )}
             {existingCartQty > 0 && (
               <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
@@ -695,13 +713,13 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
               isLoading || isBuyNowLoading ||
               productCount === 0
             }
-            className={`w-full h-12 font-medium flex items-center justify-center gap-2 transition-colors ${
+            className={`w-full h-12 text-[15px] tracking-wide flex items-center justify-center gap-2 transition-colors ${
               !selectedVariant ||
               productCount + existingCartQty > selectedVariant.inventory ||
               isLoading || isBuyNowLoading ||
               productCount === 0
-                ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                : "bg-[#1e6553] text-white hover:bg-[#1e6553]/90"
+                ? "border border-stone-200 text-mist cursor-not-allowed"
+                : "border border-ink text-ink hover:bg-ink hover:text-white"
             }`}
           >
             {isBuyNowLoading ? (
@@ -710,21 +728,40 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
                 <span>Processing...</span>
               </>
             ) : (
-              <span>Buy Now</span>
+              <span>Buy now</span>
             )}
           </button>
         </div>
       </div>
 
-      <hr className="border-t border-gray-200 my-4" />
+      <a
+        href={`https://wa.me/919074912348?text=${encodeURIComponent(
+          `Hi Kathy's, I'd like to know more about ${titleCase(product.productName)}${pageUrl ? ` (${pageUrl})` : ""}`
+        )}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-flex items-center gap-2 text-[15px] text-ink underline underline-offset-[6px] decoration-ink/30 hover:decoration-ink"
+      >
+        <MessageCircle className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden />
+        Ask about this on WhatsApp
+      </a>
 
-      <div className="space-y-2 text-sm text-gray-600">
-        <p>
-          <span className="font-medium text-gray-900">SKU:</span>{" "}
-          {selectedVariant?.sku || product.skuId || "N/A"}
-        </p>
-  
-      </div>
+      <ul className="mt-7 border-y border-ink/10 divide-y divide-ink/10 text-sm">
+        <li className="flex items-start gap-3 py-3.5">
+          <Truck className="h-[18px] w-[18px] mt-0.5 shrink-0 text-mist" strokeWidth={1.5} aria-hidden />
+          <span className="text-ink">Delivery across India in 3 to 5 days</span>
+        </li>
+        <li className="flex items-start gap-3 py-3.5">
+          <Store className="h-[18px] w-[18px] mt-0.5 shrink-0 text-mist" strokeWidth={1.5} aria-hidden />
+          <span className="text-ink">
+            Want to see it first? Visit us in Alappuzha or Kochi.
+          </span>
+        </li>
+      </ul>
+
+      <p className="mt-4 text-[13px] text-mist">
+        SKU {selectedVariant?.sku || product.skuId || "N/A"}
+      </p>
 
       <div className="mt-6">
         <ProductCoupons

@@ -105,14 +105,14 @@ const ProductCoupons = ({
   const applicableCount = coupons.filter((c) => c.applicable).length;
 
   return (
-    <div className="mb-6 w-full border border-gray-200 rounded-lg overflow-hidden bg-white">
+    <div className="mb-6 w-full border border-ink/10 overflow-hidden bg-white">
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className="w-full flex items-center justify-between gap-2 px-4 py-3 bg-gray-50 hover:bg-gray-100 transition-colors text-left"
+        className="w-full flex items-center justify-between gap-2 px-4 py-3 hover:bg-stone-50 transition-colors text-left"
       >
-        <span className="text-sm font-medium text-gray-900 flex items-center gap-2">
-          <Tag className="h-4 w-4 text-[#1e6553]" />
+        <span className="text-sm text-ink flex items-center gap-2">
+          <Tag className="h-4 w-4 text-rani" />
           Offers & coupons
           {!loading && coupons.length > 0 && (
             <span className="text-xs font-normal text-gray-500">
@@ -132,7 +132,7 @@ const ProductCoupons = ({
       </button>
 
       {expanded && (
-        <div className="p-3 space-y-2 max-h-64 overflow-y-auto border-t border-gray-100">
+        <div className="p-3 space-y-2 max-h-64 overflow-y-auto border-t border-ink/10">
           {hasVariants && !selectedVariant ? (
             <p className="text-sm text-gray-500 py-2">
               Select product options to see applicable coupons.
@@ -154,7 +154,7 @@ const ProductCoupons = ({
               return (
                 <div
                   key={coupon.code}
-                  className={`rounded-md border px-3 py-2.5 ${
+                  className={`border px-3 py-2.5 ${
                     coupon.applicable
                       ? "border-gray-200 bg-white"
                       : "border-gray-100 bg-gray-50"
@@ -166,7 +166,7 @@ const ProductCoupons = ({
                         <span className="text-sm font-semibold text-gray-900 tracking-wide">
                           {coupon.code}
                         </span>
-                        <span className="text-xs font-medium text-[#1e6553]">
+                        <span className="text-xs font-medium text-rani">
                           {coupon.discountLabel}
                         </span>
                       </div>
@@ -182,7 +182,7 @@ const ProductCoupons = ({
                         {validTill && <span>Valid till {validTill}</span>}
                       </div>
                       {coupon.applicable && coupon.discount > 0 && (
-                        <p className="text-xs text-[#1e6553] font-medium mt-1.5">
+                        <p className="text-xs text-rani font-medium mt-1.5">
                           Save ₹{coupon.discount.toFixed(2)} when you buy this
                           item
                         </p>
@@ -197,7 +197,7 @@ const ProductCoupons = ({
                       <button
                         type="button"
                         onClick={() => copyCode(coupon.code)}
-                        className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-medium bg-[#1e6553] text-white hover:bg-[#1a5947]"
+                        className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 text-xs bg-ink text-white hover:bg-walnut"
                         title="Copy coupon code"
                       >
                         <Copy className="h-3.5 w-3.5" />

@@ -1,109 +1,53 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import { getAllCategories } from "@/actions/actions";
 import AdBanner from "../_components/AdBanner";
-import CategoryCouponPromo from "../_components/CategoryCouponPromo";
-import { clearCategoryScrollRestore } from "@/lib/categoryScrollRestore";
+import CategoryGrid, { type CategoryGridItem } from "../_components/CategoryGrid";
+import { getAllCategoriesServer } from "@/lib/queries";
 
-interface Category {
-  id: string;
-  categoryName: string;
-  images?: string[];
-  isSubcategory?: boolean;
-}
+// Rendered on the server (cached 5 min in getAllCategoriesServer); loading.tsx
+// shows the skeleton meanwhile. Dynamic so the build doesn't need Firebase creds.
+export const dynamic = "force-dynamic";
 
-export default function CategoriesList() {
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        setLoading(true);
-        const data = await getAllCategories()
-        setCategories(data);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to fetch categories");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCategories();
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center h-[100vh]">
-        <Loader2 className="animate-spin rounded-full h-12 w-12 text-green-700" />
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="p-4 text-center text-red-500">
-        Error: {error}
-      </div>
-    );
+export default async function CategoriesPage() {
+  let categories: CategoryGridItem[] = [];
+  let failed = false;
+  try {
+    // Plain fields only — raw docs hold Firestore Timestamps, which can't be
+    // passed to a Client Component.
+    categories = (await getAllCategoriesServer()).map((c) => ({
+      id: c.id,
+      categoryName: c.categoryName,
+      images: c.images,
+      isSubcategory: c.isSubcategory,
+    }));
+  } catch (error) {
+    console.error("Categories SSR failed:", error);
+    failed = true;
   }
 
   return (
-    <div className="p-4 md:w-[92%] md:m-auto">
-      <h1 className="text-1xl mb-3">All Category</h1>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-   {categories
-  ?.filter((category) => !category?.isSubcategory)
-  .map((category) => (
-    <Link
-      key={category.id}
-      href={`/category/${category.id}`}
-      className="group relative block rounded-lg overflow-hidden hover:shadow-md transition-all"
-      aria-label={category.categoryName}
-      prefetch={true}
-      onClick={() => clearCategoryScrollRestore()}
-    >
-      <CategoryCouponPromo categoryId={category.id} variant="badge" />
-      {/* Category Banner Image */}
-      <div className="aspect-square bg-gray-100 relative">
-        {category.images?.[0] ? (
-          <Image
-            src={category.images[0]}
-            alt={category.categoryName}
-            fill
-            className="object-contain group-hover:scale-105 transition-transform duration-300"
-            sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw"
-            priority={true}
-            quality={50}
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gray-200">
-            <span className="text-gray-500">No image</span>
-          </div>
-        )}
-      </div>
+    <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-14 pb-16">
+      <h1 className="text-ink font-light text-[2rem] md:text-[2.75rem] leading-tight">
+        Shop by category
+      </h1>
+      <p className="mt-2 mb-8 md:mb-10 text-mist">
+        Kurtis, sarees, nighties, fabrics and kidswear from our Kerala stores.
+      </p>
 
-      {/* Category Name Overlay */}
-      <div className="absolute inset-0 bg-black/20 flex items-end p-3">
-        <h3 className="text-white font-medium text-center w-full drop-shadow-md">
-          {category.categoryName}
-        </h3>
-      </div>
-    </Link>
-))}
-   
+      {failed ? (
+        <p className="py-16 text-center text-mist">
+          Categories couldn&apos;t load. Check your connection and refresh the
+          page.
+        </p>
+      ) : (
+        <CategoryGrid categories={categories} />
+      )}
 
+      <div className="mt-16">
+        <AdBanner
+          dataAdFormat="auto"
+          dataFullWidthResponsive={true}
+          dataAdSlot="8608034205"
+        />
       </div>
-     <AdBanner
-                  dataAdFormat="auto"
-                  dataFullWidthResponsive={true}
-                  dataAdSlot="8608034205" // Use a different ad slot ID for each placement if possible
-                />
     </div>
   );
 }

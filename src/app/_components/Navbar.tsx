@@ -46,7 +46,7 @@ useTrackView()
         
             <button
               onClick={toggleMobileMenu}
-              className="text-gray-700 hover:text-[#1e6553] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1e6553] rounded-md transition-colors"
+              className="text-gray-700 hover:text-mist focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ink rounded-md transition-colors"
               aria-expanded={isMobileMenuOpen}
             >
               <svg
@@ -85,9 +85,9 @@ useTrackView()
               <p className="text-sm font-medium">₹{totalPrice.toFixed(2)}</p>
             )}
             <Link href="/cart" className="relative">
-              <ShoppingBag className="text-gray-700" size={20} />
+              <ShoppingBag className="text-ink" size={20} strokeWidth={1.5} />
               {!isLoading && !isUpdating && totalQuantity > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#1e6553] text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
+                <span className="absolute -top-1 -right-1 bg-ink text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
                   {totalQuantity}
                 </span>
               )}
@@ -96,52 +96,52 @@ useTrackView()
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center">
-            <ul className="flex items-center gap-6 font-medium tracking-wide ml-4">
-              <li className="cursor-pointer hover:text-[#1e6553] transition-colors py-2 border-b border-gray-50">
-                <Link href="/" className="block">
-                  HOME
+            <ul className="flex items-center gap-8 text-[15px] text-ink ml-4">
+              <li>
+                <Link href="/" className="block py-2 hover:text-mist transition-colors">
+                  Home
                 </Link>
               </li>
-              <li className="cursor-pointer hover:text-[#1e6553] transition-colors py-2 border-b border-gray-50">
-                <Link href="/categories" className="block">
-                  CATEGORIES
+              <li>
+                <Link href="/categories" className="block py-2 hover:text-mist transition-colors">
+                  Categories
                 </Link>
               </li>
-              <li
-                className="cursor-pointer hover:text-[#1e6553] transition-colors py-2 border-b border-gray-50"
-                onClick={() => {
-                  if (currentUser) {
-                    router.push("/account");
-                  } else {
-                    setShowPhoneAuth(true);
-                  }
-                }}
-              >
-                {currentUser ? "ACCOUNT" : "LOGIN/REGISTER"}
+              <li>
+                <button
+                  type="button"
+                  className="block py-2 hover:text-mist transition-colors"
+                  onClick={() => {
+                    if (currentUser) {
+                      router.push("/account");
+                    } else {
+                      setShowPhoneAuth(true);
+                    }
+                  }}
+                >
+                  {currentUser ? "Account" : "Sign in"}
+                </button>
               </li>
-              {/* <li className="cursor-pointer hover:text-[#1e6553] transition-colors py-2">
-                                <Link href="/contact" className="block">CONTACT</Link>
-                            </li> */}
             </ul>
           </div>
 
           {/* Desktop Icons */}
           <div className="hidden md:flex items-center gap-5">
-            <div className="cursor-pointer hover:text-[#1e6553] transition-colors">
+            <div className="cursor-pointer hover:text-mist transition-colors">
               <Link href="/search">
-                <Search size={22} />
+                <Search size={21} strokeWidth={1.5} />
               </Link>
             </div>
-            <div className="relative cursor-pointer hover:text-[#1e6553] transition-colors">
+            <div className="relative cursor-pointer hover:text-mist transition-colors">
               <Link href="/wishlist">
-                <Heart size={22} />
+                <Heart size={21} strokeWidth={1.5} />
               </Link>
             </div>
-            <div className="relative cursor-pointer hover:text-[#1e6553] transition-colors">
+            <div className="relative cursor-pointer hover:text-mist transition-colors">
               <Link href="/cart">
-                <ShoppingBag size={22} />
+                <ShoppingBag size={21} strokeWidth={1.5} />
                 {!isLoading && !isUpdating && totalQuantity > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-[#1e6553] text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
+                  <span className="absolute -top-1 -right-1 bg-ink text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-medium">
                     {totalQuantity}
                   </span>
                 )}
@@ -170,7 +170,7 @@ useTrackView()
             <h2 className="font-medium text-lg">Menu</h2>
             <button
               onClick={toggleMobileMenu}
-              className="text-gray-700 hover:text-[#1e6553] focus:outline-none"
+              className="text-gray-700 hover:text-mist focus:outline-none"
               aria-label="Close menu"
             >
               <svg
@@ -190,12 +190,12 @@ useTrackView()
           </div>
 
           <ul className="flex flex-col gap-4 font-medium p-4 flex-grow overflow-y-auto">
-            <li className="cursor-pointer hover:text-[#1e6553] transition-colors py-2 border-b border-gray-50">
+            <li className="cursor-pointer hover:text-mist transition-colors py-2 border-b border-gray-50">
               <Link href="/" className="block" onClick={toggleMobileMenu}>
                 HOME
               </Link>
             </li>
-            <li className="cursor-pointer hover:text-[#1e6553] transition-colors py-2 border-b border-gray-50">
+            <li className="cursor-pointer hover:text-mist transition-colors py-2 border-b border-gray-50">
               <Link
                 href="/categories"
                 className="block"
@@ -205,7 +205,7 @@ useTrackView()
               </Link>
             </li>
             <li
-              className="cursor-pointer hover:text-[#1e6553] transition-colors py-2 border-b border-gray-50"
+              className="cursor-pointer hover:text-mist transition-colors py-2 border-b border-gray-50"
               onClick={() => {
                 if (currentUser) {
                   router.push("/account");

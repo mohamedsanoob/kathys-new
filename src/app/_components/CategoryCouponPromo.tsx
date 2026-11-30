@@ -72,7 +72,7 @@ const CategoryCouponPromo = ({
       <div
         className={`absolute top-2 right-2 z-20 pointer-events-none ${className}`}
       >
-        <span className="inline-flex items-center gap-1 rounded px-2 py-1 text-[10px] md:text-xs font-semibold bg-red-600 text-white shadow-sm">
+        <span className="inline-flex items-center gap-1 px-2 py-1 text-[11px] md:text-xs font-medium bg-rani text-white">
           <Tag className="h-3 w-3 shrink-0" />
           {active.discountLabel}
         </span>
@@ -89,7 +89,7 @@ const CategoryCouponPromo = ({
           e.stopPropagation();
           copyCode(active.code);
         }}
-        className={`absolute top-2 left-2 z-20 flex items-center gap-1 rounded px-2 py-1 text-[10px] md:text-xs font-semibold bg-red-600 text-white shadow-sm ${className}`}
+        className={`absolute top-2 left-2 z-20 flex items-center gap-1 px-2 py-1 text-[11px] md:text-xs font-medium bg-rani text-white ${className}`}
       >
         <Tag className="h-3 w-3 shrink-0" />
         <span>{promoHeadline(active)}</span>

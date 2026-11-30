@@ -1,175 +1,177 @@
-import {
-  CreditCard,
-  Facebook,
-  Headset,
-  Instagram,
-  Truck,
-  Youtube,
-} from "lucide-react";
+import { Facebook, Instagram, Youtube } from "lucide-react";
 import Link from "next/link";
+
+const stores = [
+  {
+    city: "Alappuzha",
+    lines: ["Kiran Complex, Vazhichery", "Near Premier Supermarket", "Alappuzha"],
+    map: "https://maps.app.goo.gl/rY8hqpswuh7i3u6cA?g_st=ic",
+  },
+  {
+    city: "Kochi",
+    lines: [
+      "Thirunilath Building, Geethanjali Junction",
+      "Vyttila–Palarivattom Bypass",
+      "Kochi",
+    ],
+    map: "https://maps.app.goo.gl/Yh3jGaKwR92BF4EB8?g_st=icd",
+  },
+];
+
+const shopLinks = [
+  { href: "/categories", label: "All categories" },
+  { href: "/search", label: "Search" },
+  { href: "/wishlist", label: "Wishlist" },
+  { href: "/cart", label: "Cart" },
+];
+
+const helpLinks = [
+  { href: "/account", label: "My account" },
+  { href: "/refund-policy", label: "Refund policy" },
+  { href: "/terms-conditions", label: "Terms & conditions" },
+  { href: "/privacy-policy", label: "Privacy policy" },
+];
+
+const socials = [
+  { href: "https://www.instagram.com/kathysclothingstore", label: "Instagram", Icon: Instagram },
+  { href: "https://www.facebook.com/kathysclothingstore/", label: "Facebook", Icon: Facebook },
+  { href: "https://youtube.com/@kathysclothingstore", label: "YouTube", Icon: Youtube },
+];
+
+const linkClass =
+  "text-[#d9cbbb] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zari";
 
 const Footer = () => {
   return (
-    <footer className="bg-black text-gray-300">
-      {/* Top Features Section */}
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          {/* Fast Delivery */}
-          <div className="flex flex-col items-center text-center">
-            <div className="bg-green-900 p-4 rounded-full mb-4">
-              <Truck className="h-6 w-6 text-white" />
-            </div>
-            <h3 className="text-lg font-semibold mb-2 text-white">
-              Fast Delivery
-            </h3>
-            <p>Nationwide delivery within 3-5 business days</p>
-          </div>
-
-          {/* Payment Options */}
-          <div className="flex flex-col items-center text-center">
-            <div className="bg-green-900 p-4 rounded-full mb-4">
-              <CreditCard className="h-6 w-6 text-white" />
-            </div>
-            <h3 className="text-lg font-semibold mb-2 text-white">
-              Secure Payments
-            </h3>
-            <p>100% secure payment via Razorpay</p>
-          </div>
-
-          {/* Customer Support */}
-          <div className="flex flex-col items-center text-center">
-            <div className="bg-green-900 p-4 rounded-full mb-4">
-              <Headset className="h-6 w-6 text-white" />
-            </div>
-            <h3 className="text-lg font-semibold mb-2 text-white">
-              24/7 Support
-            </h3>
-            <p>Dedicated customer support</p>
-          </div>
-        </div>
-
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 justify-center md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
-          {/* Customer Service */}
+    <footer className="text-[#d9cbbb]">
+      {/* Help band on the fluted walnut panel */}
+      <div className="fluted-walnut">
+        <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <h3 className="text-xl font-bold mb-4 text-white">
-              Customer Service
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  href="/account"
-                  className="hover:text-white transition-colors"
-                >
-                  My Account
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms-conditions"
-                  className="hover:text-white transition-colors"
-                >
-                  Terms & Conditions
-                </Link>
-              </li>
-                   <li>
-                <Link
-                  href="/refund-policy"
-                  className="hover:text-white transition-colors"
-                >
-                  Refund Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy-policy"
-                  className="hover:text-white transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Alappuzha Branch */}
-          <div>
-            <h3 className="text-xl font-bold mb-4 text-white">Alappuzha Branch</h3>
-            <address className="not-italic mb-4">
-              Kathy's Clothing Store<br />
-              Kiran complex<br />
-              Vazhichery, Near premier supermarket<br />
-              Alappuzha
-            </address>
-            <Link 
-              href="https://maps.app.goo.gl/rY8hqpswuh7i3u6cA?g_st=ic" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-green-400 hover:text-white transition-colors"
-            >
-              View on Google Maps
-            </Link>
-          </div>
-
-          {/* Kochi Branch */}
-          <div>
-            <h3 className="text-xl font-bold mb-4 text-white">Kochi Branch</h3>
-            <address className="not-italic mb-4">
-              Kathy's Clothing Store<br />
-              Thirunilath Building<br />
-              Geethanjali Junction<br />
-              Vyttila - Palarivattom Bypass stretch
-            </address>
-            <p className="mb-2">
-              <span className="font-medium">Contact:</span> 7736491677 / 9074912348
+            <p className="text-white text-2xl md:text-[1.75rem] font-light leading-tight">
+              Need help with a size or style?
             </p>
-            <Link 
-              href="https://maps.app.goo.gl/Yh3jGaKwR92BF4EB8?g_st=icd" 
-              target="_blank" 
+            <p className="mt-2 text-[#e6d8c6]">
+              Call or WhatsApp us, 10am to 7pm.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="https://wa.me/919074912348"
+              target="_blank"
               rel="noopener noreferrer"
-              className="text-green-400 hover:text-white transition-colors"
+              className="inline-flex items-center h-12 px-6 bg-[#f4ece2] text-walnut-deep text-[15px] hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zari"
             >
-              View on Google Maps
-            </Link>
+              WhatsApp us
+            </a>
+            <a
+              href="tel:+919074912348"
+              className="inline-flex items-center h-12 px-6 border border-[#f4ece2]/50 text-white text-[15px] hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zari"
+            >
+              +91 90749 12348
+            </a>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-gray-800 py-6">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            {/* Social Media */}
-            <div className="flex gap-4">
-              <Link
-                href="https://www.facebook.com/kathysclothingstore/"
-                aria-label="Facebook"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Facebook className="h-5 w-5 hover:text-white transition-colors" />
-              </Link>
-
-              <Link
-                href="https://www.instagram.com/kathysclothingstore?igsh=MXNja2k0dmQ5Zm9t&utm_source=qr"
-                aria-label="Instagram"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Instagram className="h-5 w-5 hover:text-white transition-colors" />
-              </Link>
-              <Link
-                href="https://youtube.com/@kathysclothingstore?si=5clxLQ75zch_hdnu"
-                aria-label="YouTube"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Youtube className="h-5 w-5 hover:text-white transition-colors" />
-              </Link>
+      {/* Main footer */}
+      <div className="bg-walnut-deep">
+        <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-12">
+            <div className="col-span-2 lg:col-span-4">
+              <p className="text-white text-[2rem] font-extralight tracking-[0.12em] leading-none">
+                Kathy&apos;s
+              </p>
+              <p className="mt-2 text-[13px] tracking-[0.2em] text-zari">
+                Clothing Store
+              </p>
+              <p className="mt-6 max-w-[30ch] leading-relaxed">
+                Ethnic wear for women and kids, from our stores in Alappuzha
+                and Kochi.
+              </p>
+              <ul className="mt-6 flex gap-2">
+                {socials.map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d9cbbb]/25 text-[#e6d8c6] hover:border-zari hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zari"
+                    >
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p className="text-sm">
-              &copy; {new Date().getFullYear()} Kathys Clothing Store. All
-              rights reserved.
-            </p>
+
+            <nav aria-label="Shop" className="lg:col-span-2">
+              <h2 className="text-white text-[15px] mb-4">Shop</h2>
+              <ul className="space-y-2.5 text-[15px]">
+                {shopLinks.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={linkClass}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Help" className="lg:col-span-2">
+              <h2 className="text-white text-[15px] mb-4">Help</h2>
+              <ul className="space-y-2.5 text-[15px]">
+                {helpLinks.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={linkClass}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div
+              id="stores"
+              className="col-span-2 lg:col-span-4 scroll-mt-6 grid grid-cols-1 sm:grid-cols-2 gap-8"
+            >
+              {stores.map((s) => (
+                <div key={s.city}>
+                  <h2 className="text-white text-[15px] mb-4">{s.city} store</h2>
+                  <address className="not-italic text-[15px] leading-relaxed">
+                    {s.lines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </address>
+                  <a
+                    href={s.map}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-block text-[15px] text-zari underline underline-offset-4 decoration-zari/40 hover:decoration-zari focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zari"
+                  >
+                    Get directions
+                  </a>
+                </div>
+              ))}
+              <p className="sm:col-span-2 text-[15px]">
+                Phone:{" "}
+                <a href="tel:+917736491677" className={linkClass}>
+                  77364 91677
+                </a>
+                {" / "}
+                <a href="tel:+919074912348" className={linkClass}>
+                  90749 12348
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-14 pt-6 border-t border-oak/20 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-[13px] text-[#a8988a]">
+            <p>&copy; {new Date().getFullYear()} Kathy&apos;s Clothing Store</p>
+            <p>Delivery across India in 3 to 5 days. Secure payments by Razorpay.</p>
           </div>
         </div>
       </div>

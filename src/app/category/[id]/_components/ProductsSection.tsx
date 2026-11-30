@@ -194,9 +194,9 @@ const ProductsSection: React.FC = () => {
   const productList = useMemo(() => {
     if (isGridView) {
       return (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
-          {products.map((p) => (
-            <ProductGridItem key={p.id} product={p} />
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10">
+          {products.map((p, i) => (
+            <ProductGridItem key={p.id} product={p} priority={i < 4} />
           ))}
         </div>
       );
@@ -215,7 +215,7 @@ const ProductsSection: React.FC = () => {
   }, [isGridView, products, currentCategory?.name]);
 
   return (
-    <div className="flex-1 w-full px-2 md:px-0">
+    <div className="flex-1 min-w-0 w-full">
       {(currentCategory?.imageMobile || currentCategory?.imageDesktop) && (
         <div className="w-full relative aspect-[4/1] mb-4">
           <div className="md:hidden w-full h-full">
@@ -224,7 +224,7 @@ const ProductsSection: React.FC = () => {
                 src={currentCategory.imageMobile}
                 alt="banner"
                 fill
-                className="object-cover rounded"
+                className="object-cover"
               />
             )}
           </div>
@@ -234,50 +234,60 @@ const ProductsSection: React.FC = () => {
                 src={currentCategory.imageDesktop}
                 alt="banner"
                 fill
-                className="object-cover rounded"
+                className="object-cover"
               />
             )}
           </div>
         </div>
       )}
 
-      <div className="flex justify-between items-center my-4">
-        <div className="hidden md:flex items-center gap-4">
-          <LayoutGrid
-            onClick={() => setIsGridView(true)}
-            className={`cursor-pointer w-5 h-5 ${
-              isGridView ? "text-green-900" : "text-gray-400"
-            }`}
-          />
-          <List
-            onClick={() => setIsGridView(false)}
-            className={`cursor-pointer w-5 h-5 ${
-              !isGridView ? "text-green-900" : "text-gray-400"
-            }`}
-          />
-          <p className="text-sm">
-            Showing 1–{products.length} of {totalCount} results
+      <div className="flex justify-between items-center gap-4 mb-6 py-3 border-y border-ink/10">
+        <div className="flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-1" role="group" aria-label="Layout">
+            <button
+              type="button"
+              onClick={() => setIsGridView(true)}
+              aria-pressed={isGridView}
+              aria-label="Grid view"
+              className={`p-1.5 transition-colors ${isGridView ? "text-ink" : "text-ink/35 hover:text-ink/70"}`}
+            >
+              <LayoutGrid className="w-[18px] h-[18px]" strokeWidth={1.5} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsGridView(false)}
+              aria-pressed={!isGridView}
+              aria-label="List view"
+              className={`p-1.5 transition-colors ${!isGridView ? "text-ink" : "text-ink/35 hover:text-ink/70"}`}
+            >
+              <List className="w-[18px] h-[18px]" strokeWidth={1.5} />
+            </button>
+          </div>
+          <p className="text-sm text-mist">
+            {totalCount?.toLocaleString("en-IN")} {totalCount === 1 ? "item" : "items"}
           </p>
         </div>
-        <div className="flex items-center space-x-2">
-          <label className="text-sm">Sort By:</label>
+        <label className="flex items-center gap-2 text-sm text-mist">
+          Sort
           <select
             value={sortBy}
             onChange={handleSortChange}
-            className="py-1 px-2 text-sm"
+            className="bg-transparent py-1 pr-1 text-sm text-ink focus-visible:outline-2 focus-visible:outline-ink"
           >
             <option value="position">Featured</option>
-            <option value="latest">Latest</option>
-            <option value="price-low">Price: Low to High</option>
-            <option value="price-high">Price: High to Low</option>
+            <option value="latest">Newest</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option>
           </select>
-        </div>
+        </label>
       </div>
 
       {products.length > 0 ? (
         productList
       ) : (
-        <p>No products found for the selected criteria.</p>
+        <p className="py-16 text-center text-mist">
+          Nothing matches these filters. Try a wider price range or clear a filter.
+        </p>
       )}
 
       <div
@@ -285,10 +295,10 @@ const ProductsSection: React.FC = () => {
         className="mt-8 flex justify-center items-center h-20"
       >
         {loadingMore && (
-          <Loader2 className="animate-spin h-12 w-12 text-green-700" />
+          <Loader2 className="animate-spin h-12 w-12 text-ink" />
         )}
         {!loadingMore && !hasMore && products.length > 0 && (
-          <p className="text-gray-500 text-sm">No more products</p>
+          <p className="text-mist text-sm">You&apos;ve seen everything here</p>
         )}
       </div>
     </div>

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
+import { ChevronLeft } from "lucide-react";
+import { titleCase } from "@/lib/format";
 import FilterSection from "./FilterSection";
 import ProductsSection from "./ProductsSection";
 import CategoryCouponPromo from "@/app/_components/CategoryCouponPromo";
@@ -30,7 +32,7 @@ function CategoryContent({ facets }: { facets?: CategoryFacets }) {
   if (loading) {
     return (
       <div className="flex justify-center items-center h-[100vh]">
-        <div className="h-10 w-10 rounded-full border-4 border-gray-200 border-t-green-700 animate-spin" />
+        <div className="h-10 w-10 rounded-full border-4 border-gray-200 border-t-ink animate-spin" />
       </div>
     );
   }
@@ -38,7 +40,7 @@ function CategoryContent({ facets }: { facets?: CategoryFacets }) {
   if (error) {
     return (
       <div className="flex justify-center items-center h-[100vh]">
-        <p className="text-red-500">{error}</p>
+        <p className="text-mist">Products couldn&apos;t load. Refresh the page to try again.</p>
       </div>
     );
   }
@@ -46,71 +48,67 @@ function CategoryContent({ facets }: { facets?: CategoryFacets }) {
   if (!currentCategory) {
     return (
       <div className="flex justify-center items-center h-[100vh]">
-        <p>Category not found</p>
+        <div className="text-center">
+          <p className="text-ink text-xl font-light">This category isn&apos;t available</p>
+          <Link href="/categories" className="mt-3 inline-block text-[15px] underline underline-offset-4">
+            See all categories
+          </Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col max-w-[1290px] mx-auto md:mt-[1rem] p-1">
-      {/* Back Button */}
-      <div className="mb-3 px-2 mt-3 md:px-0">
-        <button
-          onClick={() => router.back()}
-          className="inline-flex items-center px-3 py-1.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 transition md:px-4 md:py-2"
-        >
-          ← Back
-        </button>
-      </div>
+    <div className="flex flex-col max-w-[1290px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 md:pt-10">
+      <button
+        onClick={() => router.back()}
+        className="self-start inline-flex items-center gap-1.5 text-sm text-mist hover:text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      >
+        <ChevronLeft className="h-4 w-4" aria-hidden />
+        Back
+      </button>
+      <h1 className="mt-3 mb-6 md:mb-8 text-ink font-light text-[2rem] md:text-[2.75rem] leading-tight">
+        {titleCase(currentCategory.categoryName || currentCategory.name || "")}
+      </h1>
 
-      <div className="mb-4 px-2 md:px-0">
+      <div className="mb-6">
         <CategoryCouponPromo categoryId={currentCategory.id} variant="banner" />
       </div>
 
       {/* Subcategories Scrollable Section */}
       {subCategoriesDetails.length > 0 && (
-        <div className="mb-5 px-2 md:px-0">
-          <div className="relative">
-            <div className="overflow-x-auto pb-4 -mx-2 px-2 md:-mx-4 md:px-4 touch-pan-x">
-              <div className="inline-flex gap-2 w-max min-w-full md:gap-3">
-                {subCategoriesDetails.map((subCategory: any) => (
-                  <Link
-                    key={subCategory.id}
-                    href={`/category/${subCategory.id}`}
-                    className="group relative flex-shrink-0 overflow-hidden rounded-lg hover:shadow-lg transition-all duration-200 bg-gray-500 w-[120px] h-[120px] md:w-[160px] md:h-[160px]"
-                  >
-                    <CategoryCouponPromo
-                      categoryId={subCategory.id}
-                      variant="ribbon"
-                    />
+        <nav aria-label="Subcategories" className="mb-8 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto touch-pan-x">
+          <ul className="flex gap-3 md:gap-5 w-max pb-2">
+            {subCategoriesDetails.map((subCategory: any) => (
+              <li key={subCategory.id} className="relative w-[112px] md:w-[148px] shrink-0">
+                <CategoryCouponPromo categoryId={subCategory.id} variant="badge" />
+                <Link
+                  href={`/category/${subCategory.id}`}
+                  className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                >
+                  <div className="relative aspect-[3/4] overflow-hidden bg-stone-100">
                     {subCategory.images?.[0] && (
-                      <div className="absolute inset-0">
-                        <Image
-                          src={subCategory?.images[0]}
-                          alt={subCategory?.categoryName}
-                          fill
-                          className="object-cover transition-transform duration-200 group-hover:scale-105 md:group-hover:scale-110"
-                          sizes="(max-width: 640px) 120px, 160px"
-                          loading="lazy"
-                          quality={70}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:from-black/40 group-hover:to-transparent transition-all duration-300" />
-                      </div>
+                      <Image
+                        src={subCategory.images[0]}
+                        alt=""
+                        fill
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        sizes="(max-width: 768px) 112px, 148px"
+                        quality={60}
+                      />
                     )}
-                    <div className="relative z-10 h-full flex items-end p-2 md:p-3">
-                      <span className="text-white font-semibold text-xs md:text-sm drop-shadow-lg line-clamp-2 text-left">
-                        {subCategory.categoryName}
-                      </span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+                  </div>
+                  <span className="mt-2 block text-sm leading-snug text-ink line-clamp-2 group-hover:underline underline-offset-4 decoration-ink/40">
+                    {titleCase(subCategory.categoryName || "")}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
 
-      <div className="flex flex-col md:flex-row">
+      <div className="flex flex-col md:flex-row md:gap-10">
         <FilterSection categoryName={currentCategory?.id} initialFacets={facets} />
         <ProductsSection />
       </div>
