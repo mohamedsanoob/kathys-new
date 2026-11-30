@@ -60,7 +60,6 @@ export default function HomeStory() {
           <ul className="mt-8 max-w-[34rem] border-y border-ink/10 divide-y divide-ink/10 text-[15px] text-ink">
             <li className="py-3">Orders dispatched within 1 to 2 business days</li>
             <li className="py-3">Delivery across India in 3 to 5 business days</li>
-            <li className="py-3">Size and colour exchanges within 7 days of delivery</li>
           </ul>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
             <Link
