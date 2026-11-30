@@ -51,7 +51,7 @@ export default async function CategoriesPage() {
           page.
         </p>
       ) : (
-        <CategoryGrid categories={categories} />
+        <CategoryGrid categories={categories} mobileColumns={2} />
       )}
 
       <div className="mt-16">

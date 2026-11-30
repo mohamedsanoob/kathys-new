@@ -6,13 +6,13 @@ export const WhatsApp = () => {
       href="https://wa.me/917736491677"
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-20 right-6 bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition-colors z-50"
+      className="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-40 flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-full bg-[#25D366] text-white ring-4 ring-white/80 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.35)] hover:bg-[#1ebe5b] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       aria-label="Chat on WhatsApp"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
+        width="22"
+        height="22"
         viewBox="0 0 24 24"
         fill="currentColor"
       >

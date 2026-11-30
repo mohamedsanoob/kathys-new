@@ -17,17 +17,25 @@ interface CategoryGridProps {
   categories: CategoryGridItem[];
   /** Number of leading images to load eagerly (above the fold). */
   priorityCount?: number;
+  /** Tiles per row on phones: 3 (compact, home) or 2 (larger, /categories). */
+  mobileColumns?: 2 | 3;
 }
 
 // Shared top-level category tiles, used by the home page and /categories.
 export default function CategoryGrid({
   categories,
   priorityCount = 6,
+  mobileColumns = 3,
 }: CategoryGridProps) {
+  const two = mobileColumns === 2;
   const topLevel = categories.filter((c) => !c?.isSubcategory);
 
   return (
-    <ul className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-2.5 gap-y-5 sm:gap-x-5 sm:gap-y-9">
+    <ul
+      className={`grid ${
+        two ? "grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-6" : "grid-cols-3 gap-x-2.5 gap-y-5"
+      } md:grid-cols-4 lg:grid-cols-6 sm:gap-x-5 sm:gap-y-9`}
+    >
       {topLevel.map((category, i) => {
         const name = titleCase(category.categoryName);
         return (
@@ -47,7 +55,7 @@ export default function CategoryGrid({
                     alt=""
                     fill
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    sizes="(max-width: 768px) 33vw, (max-width: 1024px) 25vw, 210px"
+                    sizes={two ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 210px" : "(max-width: 768px) 33vw, (max-width: 1024px) 25vw, 210px"}
                     priority={i < priorityCount}
                     quality={60}
                   />
@@ -57,7 +65,7 @@ export default function CategoryGrid({
                   </div>
                 )}
               </div>
-              <h3 className="mt-2 sm:mt-3 text-[13px] sm:text-[15px] leading-snug text-ink group-hover:underline underline-offset-4 decoration-ink/40">
+              <h3 className={`mt-2 sm:mt-3 ${two ? "text-[15px]" : "text-[13px] sm:text-[15px]"} leading-snug text-ink group-hover:underline underline-offset-4 decoration-ink/40`}>
                 {name}
               </h3>
             </Link>

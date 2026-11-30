@@ -198,7 +198,7 @@ const ProductImage: React.FC<ProductImageProps> = ({ images = [], name = "Produc
           role="dialog"
           aria-modal="true"
           aria-label={`${name} photos`}
-          className="fixed inset-0 z-50 bg-[#141211]/95 flex items-center justify-center"
+          className="fixed inset-0 z-[60] bg-[#141211]/95 flex items-center justify-center"
           onClick={() => setLightbox(false)}
           onTouchStart={(e) => ((e.currentTarget as HTMLDivElement).dataset.x = String(e.touches[0].clientX))}
           onTouchEnd={(e) => {

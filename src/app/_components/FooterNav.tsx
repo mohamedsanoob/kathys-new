@@ -33,7 +33,7 @@ const FooterNav = () => {
     <>
       <div
         className={cn(
-          "w-full bg-white md:hidden  shadow-lg md:shadow-none  z-10",
+          "w-full bg-white md:hidden border-t border-ink/10 z-10",
           "",
           (product_id !== undefined ||
             pathname === "/cart" ||
@@ -47,16 +47,16 @@ const FooterNav = () => {
               size={20}
               className={cn(
                 "transition-colors",
-                isActive("/") ? "text-[#1e6553]" : "text-gray-600"
+                isActive("/") ? "text-ink" : "text-mist"
               )}
             />
             <span
               className={cn(
-                "text-xs mt-1 transition-colors",
-                isActive("/") ? "text-[#1e6553] font-medium" : "text-gray-600"
+                "text-[11px] mt-1 transition-colors",
+                isActive("/") ? "text-ink font-medium" : "text-mist"
               )}
             >
-              HOME
+              Home
             </span>
           </Link>
 
@@ -65,22 +65,23 @@ const FooterNav = () => {
               size={20}
               className={cn(
                 "transition-colors",
-                isActive("/search") ? "text-[#1e6553]" : "text-gray-600"
+                isActive("/search") ? "text-ink" : "text-mist"
               )}
             />
             <span
               className={cn(
-                "text-xs mt-1 transition-colors",
+                "text-[11px] mt-1 transition-colors",
                 isActive("/search")
-                  ? "text-[#1e6553] font-medium"
-                  : "text-gray-600"
+                  ? "text-ink font-medium"
+                  : "text-mist"
               )}
             >
-              SEARCH
+              Search
             </span>
           </Link>
 
-          <div
+          <button
+            type="button"
             className="flex flex-col items-center"
             onClick={() => {
               if (currentUser) {
@@ -95,23 +96,24 @@ const FooterNav = () => {
                 size={20}
                 className={cn(
                   "transition-colors",
-                  isActive("/wishlist") ? "text-[#1e6553]" : "text-gray-600"
+                  isActive("/wishlist") ? "text-ink" : "text-mist"
                 )}
               />
             </div>
             <span
               className={cn(
-                "text-xs mt-1 transition-colors",
+                "text-[11px] mt-1 transition-colors",
                 isActive("/wishlist")
-                  ? "text-[#1e6553] font-medium"
-                  : "text-gray-600"
+                  ? "text-ink font-medium"
+                  : "text-mist"
               )}
             >
-              WISHLIST
+              Wishlist
             </span>
-          </div>
+          </button>
 
-          <div
+          <button
+            type="button"
             className="flex flex-col items-center cursor-pointer"
             onClick={() => {
               if (currentUser) {
@@ -127,38 +129,38 @@ const FooterNav = () => {
               size={20}
               className={cn(
                 "transition-colors",
-                isActive("/account") ? "text-[#1e6553]" : "text-gray-600"
+                isActive("/account") ? "text-ink" : "text-mist"
               )}
             />
             <span
               className={cn(
-                "text-xs mt-1 transition-colors",
+                "text-[11px] mt-1 transition-colors",
                 isActive("/account")
-                  ? "text-[#1e6553] font-medium"
-                  : "text-gray-600"
+                  ? "text-ink font-medium"
+                  : "text-mist"
               )}
             >
-              {currentUser ? "ACCOUNT" : "LOGIN"}
+              {currentUser ? "Account" : "Sign in"}
             </span>
-          </div>
+          </button>
 
           <Link href="/categories" className="flex flex-col items-center">
             <Menu
               size={20}
               className={cn(
                 "transition-colors",
-                isActive("/categories") ? "text-[#1e6553]" : "text-gray-600"
+                isActive("/categories") ? "text-ink" : "text-mist"
               )}
             />
             <span
               className={cn(
-                "text-xs mt-1 transition-colors",
+                "text-[11px] mt-1 transition-colors",
                 isActive("/categories")
-                  ? "text-[#1e6553] font-medium"
-                  : "text-gray-600"
+                  ? "text-ink font-medium"
+                  : "text-mist"
               )}
             >
-              CATEGORIES
+              Categories
             </span>
           </Link>
         </div>
