@@ -40,7 +40,7 @@ export default function CategoryGrid({
               prefetch={true}
               onClick={() => clearCategoryScrollRestore()}
             >
-              <div className="relative aspect-[3/4] overflow-hidden bg-stone-100">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-stone-100">
                 {category.images?.[0] ? (
                   <Image
                     src={category.images[0]}

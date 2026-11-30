@@ -18,6 +18,9 @@ import type { Product } from "@/types/product";
 import type { Category } from "@/types/category";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { withCache } from "@/lib/cache";
+import { isOutOfStock } from "@/lib/format";
+
+const HOME_PRODUCTS_PER_COLLECTION = 8;
 import { toMillis as toMillisShared } from "@/lib/dates";
 
 const MIN = 60 * 1000;
@@ -169,7 +172,11 @@ async function fetchHomeTopCategories(): Promise<Category[]> {
   return pickTop(catSnap.docs);
 }
 
-/** Top 4 products by admin priority (`position` asc), same pool as category listing. */
+/**
+ * Home collection products by admin priority (`position` asc), same pool as
+ * the category listing. Fetches a few extra so sold-out items can be pushed
+ * behind in-stock ones; returns up to HOME_PRODUCTS_PER_COLLECTION.
+ */
 async function fetchTopProductsForCategory(
   categoryId: string,
   subCategories: string[] = []
@@ -187,7 +194,7 @@ async function fetchTopProductsForCategory(
         )
         .where("active", "==", true)
         .orderBy("position", "asc")
-        .limit(4)
+        .limit(12)
         .get()
     )
   );
@@ -203,7 +210,15 @@ async function fetchTopProductsForCategory(
   unique.sort(
     (a, b) => ((a.position as number) ?? 0) - ((b.position as number) ?? 0)
   );
-  return unique.slice(0, 4).map((p) => serializeProduct(p));
+  // In-stock first (stable, keeps admin order within each group). Sold-out
+  // items only appear when there aren't enough in stock to fill a row.
+  const inStock = unique.filter((p) => !isOutOfStock(p as never));
+  const soldOut = unique.filter((p) => isOutOfStock(p as never));
+  const picked =
+    inStock.length >= 4
+      ? inStock.slice(0, HOME_PRODUCTS_PER_COLLECTION)
+      : [...inStock, ...soldOut].slice(0, 4);
+  return picked.map((p) => serializeProduct(p));
 }
 
 async function fetchCollectionsWithProducts(): Promise<CollectionWithProducts[]> {
@@ -233,8 +248,8 @@ export async function getCollectionsWithProductsServer(): Promise<
 > {
   // Next Data Cache survives across serverless invocations (unlike in-memory
   // withCache alone). Keep a short process cache for bursty repeat renders.
-  return withCache("collectionsWithProducts:v7", 5 * MIN, () =>
-    unstable_cache(fetchCollectionsWithProducts, ["collectionsWithProducts:v7"], {
+  return withCache("collectionsWithProducts:v8", 5 * MIN, () =>
+    unstable_cache(fetchCollectionsWithProducts, ["collectionsWithProducts:v8"], {
       revalidate: 300,
       tags: ["home-collections"],
     })()

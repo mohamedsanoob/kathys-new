@@ -175,7 +175,7 @@ const FilterSection = ({
                   whileTap={{ scale: 0.95 }}
                   onClick={handlePriceFilter}
                   disabled={!pricesReady}
-                  className="border border-ink/20 hover:border-ink py-1 px-3 text-sm transition-colors disabled:opacity-40"
+                  className="rounded-full border border-ink/20 hover:border-ink py-1 px-3.5 text-sm transition-colors disabled:opacity-40"
                 >
                   Apply
                 </motion.button>
@@ -325,7 +325,7 @@ const FilterSection = ({
                           whileTap={{ scale: 0.95 }}
                           onClick={handlePriceFilter}
                   disabled={!pricesReady}
-                          className="border border-ink/20 hover:border-ink py-1 px-3 text-sm transition-colors disabled:opacity-40"
+                          className="rounded-full border border-ink/20 hover:border-ink py-1 px-3.5 text-sm transition-colors disabled:opacity-40"
                         >
                           Apply
                         </motion.button>

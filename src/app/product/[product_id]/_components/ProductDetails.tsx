@@ -560,7 +560,7 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
                         handleOptionClick(variant.optionName, valueObj.name)
                       }
                       aria-pressed={selectedOptions[variant.optionName] === valueObj.name}
-                      className={`h-11 min-w-[3rem] px-4 border text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                      className={`h-11 min-w-[3rem] px-4 rounded-full border text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                         selectedOptions[variant.optionName] === valueObj.name
                           ? "bg-ink text-white border-ink"
                           : "bg-white text-ink border-ink/20 hover:border-ink"
@@ -644,7 +644,7 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
           {selectedVariant.inventory > 0 && (
             <div className="mt-4">
               <span className="text-[15px] text-mist">Quantity</span>
-              <div className="flex items-center border border-ink/20 overflow-hidden h-11 justify-center w-fit mt-2">
+              <div className="flex items-center rounded-full border border-ink/20 overflow-hidden h-11 justify-center w-fit mt-2">
                 <button
                   onClick={decrease}
                   disabled={productCount <= 1}
@@ -682,7 +682,7 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
               isLoading || isBuyNowLoading ||
               productCount === 0
             }
-            className={`w-full h-12 text-[15px] tracking-wide flex items-center justify-center gap-2 transition-colors ${
+            className={`w-full h-12 rounded-full text-[15px] tracking-wide flex items-center justify-center gap-2 transition-colors ${
               !selectedVariant ||
               productCount + existingCartQty > selectedVariant.inventory ||
               isLoading || isBuyNowLoading ||
@@ -714,7 +714,7 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
               isLoading || isBuyNowLoading ||
               productCount === 0
             }
-            className={`w-full h-12 text-[15px] tracking-wide flex items-center justify-center gap-2 transition-colors ${
+            className={`w-full h-12 rounded-full text-[15px] tracking-wide flex items-center justify-center gap-2 transition-colors ${
               !selectedVariant ||
               productCount + existingCartQty > selectedVariant.inventory ||
               isLoading || isBuyNowLoading ||
@@ -750,7 +750,7 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
       <ul className="mt-7 border-y border-ink/10 divide-y divide-ink/10 text-sm">
         <li className="flex items-start gap-3 py-3.5">
           <Truck className="h-[18px] w-[18px] mt-0.5 shrink-0 text-mist" strokeWidth={1.5} aria-hidden />
-          <span className="text-ink">Dispatched in 1 to 2 business days, delivered across India in 3 to 5</span>
+          <span className="text-ink">Dispatched in 1 to 2 business days. Delivered across India in 3 to 5 business days.</span>
         </li>
         <li className="flex items-start gap-3 py-3.5">
           <Store className="h-[18px] w-[18px] mt-0.5 shrink-0 text-mist" strokeWidth={1.5} aria-hidden />

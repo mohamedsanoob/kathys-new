@@ -41,7 +41,7 @@ const ProductListItem = ({
       <div className="flex flex-col md:flex-row gap-4 md:gap-8">
         <Link
           href={outOfStock ? '#' : "/product/" + product.id}
-          className={`w-full md:w-60 relative aspect-square md:h-80 flex-shrink-0 bg-gray-50 overflow-hidden ${outOfStock ? 'cursor-not-allowed' : ''}`}
+          className={`w-full md:w-60 relative aspect-square md:h-80 flex-shrink-0 bg-stone-100 overflow-hidden rounded-2xl ${outOfStock ? 'cursor-not-allowed' : ''}`}
           aria-disabled={outOfStock}
           onClick={() => {
             if (!outOfStock && categoryId) {
@@ -65,7 +65,7 @@ const ProductListItem = ({
   </div>
 )}
           {outOfStock && (
-            <div className="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded text-xs font-medium">
+            <div className="absolute top-2.5 left-2.5 rounded-full bg-white/95 text-ink px-2.5 py-1 text-xs">
               Out of Stock
             </div>
           )}

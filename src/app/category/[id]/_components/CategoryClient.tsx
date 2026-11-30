@@ -86,7 +86,7 @@ function CategoryContent({ facets }: { facets?: CategoryFacets }) {
                   href={`/category/${subCategory.id}`}
                   className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                 >
-                  <div className="relative aspect-[3/4] overflow-hidden bg-stone-100">
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-stone-100">
                     {subCategory.images?.[0] && (
                       <Image
                         src={subCategory.images[0]}

@@ -105,7 +105,7 @@ const ProductCoupons = ({
   const applicableCount = coupons.filter((c) => c.applicable).length;
 
   return (
-    <div className="mb-6 w-full border border-ink/10 overflow-hidden bg-white">
+    <div className="mb-6 w-full rounded-2xl border border-ink/10 overflow-hidden bg-white">
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}

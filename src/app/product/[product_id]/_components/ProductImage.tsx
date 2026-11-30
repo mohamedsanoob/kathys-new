@@ -61,7 +61,7 @@ const ProductImage: React.FC<ProductImageProps> = ({ images, name = "Product" })
         navigation
         thumbs={{ swiper: thumbsSwiper }}
         modules={[FreeMode, Navigation, Thumbs]}
-        className="mySwiper2 bg-stone-50"
+        className="mySwiper2 bg-stone-50 md:rounded-2xl overflow-hidden"
         onSwiper={(swiper) => {
           setActiveIndex(swiper.realIndex);
         }}
@@ -121,7 +121,7 @@ const ProductImage: React.FC<ProductImageProps> = ({ images, name = "Product" })
         {images?.map((src, idx) => (
           <SwiperSlide key={idx} className="w-10">
             <div
-              className="relative overflow-hidden bg-stone-100 cursor-pointer"
+              className="relative overflow-hidden rounded-lg bg-stone-100 cursor-pointer"
               style={{ width: 72, height: 96 }}
             >
               {!loadedImages[idx] && (

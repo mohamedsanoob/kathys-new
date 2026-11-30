@@ -38,13 +38,13 @@ export default function HomeHero() {
               <div className="mt-6 md:mt-7 flex flex-wrap gap-3">
                 <Link
                   href="#categories"
-                  className="inline-flex items-center justify-center h-12 px-7 bg-white text-ink text-[15px] tracking-wide hover:bg-[#f4ece2] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center justify-center h-12 px-7 rounded-full bg-white text-ink text-[15px] tracking-wide hover:bg-[#f4ece2] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Shop by category
                 </Link>
                 <Link
                   href="#stores"
-                  className="inline-flex items-center justify-center h-12 px-7 border border-white/60 text-white text-[15px] tracking-wide hover:border-white hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center justify-center h-12 px-7 rounded-full border border-white/60 text-white text-[15px] tracking-wide hover:border-white hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Visit a store
                 </Link>

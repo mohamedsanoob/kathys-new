@@ -44,13 +44,13 @@ const Footer = () => {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center h-12 px-6 bg-[#f4ece2] text-walnut-deep text-[15px] hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zari"
+              className="inline-flex items-center h-12 px-6 rounded-full bg-[#f4ece2] text-walnut-deep text-[15px] hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zari"
             >
               WhatsApp us
             </a>
             <a
               href={`tel:${CONTACT.phones[0].tel}`}
-              className="inline-flex items-center h-12 px-6 border border-[#f4ece2]/50 text-white text-[15px] hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zari"
+              className="inline-flex items-center h-12 px-6 rounded-full border border-[#f4ece2]/50 text-white text-[15px] hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zari"
             >
               Call {CONTACT.phones[0].display}
             </a>

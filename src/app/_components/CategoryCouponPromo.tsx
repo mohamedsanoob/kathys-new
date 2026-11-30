@@ -89,7 +89,7 @@ const CategoryCouponPromo = ({
           e.stopPropagation();
           copyCode(active.code);
         }}
-        className={`absolute top-2 left-2 z-20 flex items-center gap-1 px-2 py-1 text-[11px] md:text-xs font-medium bg-rani text-white ${className}`}
+        className={`absolute top-2.5 left-2.5 z-20 flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] md:text-xs font-medium bg-rani text-white ${className}`}
       >
         <Tag className="h-3 w-3 shrink-0" />
         <span>{promoHeadline(active)}</span>

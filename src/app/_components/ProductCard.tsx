@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { titleCase, formatINR } from "@/lib/format";
+import { titleCase, formatINR, isOutOfStock } from "@/lib/format";
 
 // Minimal shape shared by the home collections, category grid and related
 // products — each passes its own Product type.
@@ -17,14 +17,7 @@ export interface ProductCardData {
   variantDetails?: { inventory: number }[];
 }
 
-export const isProductOutOfStock = (p: ProductCardData): boolean => {
-  const hasVariants = (p.variants?.length ?? 0) > 0;
-  if (hasVariants) {
-    if (!p.variantDetails || p.variantDetails.length === 0) return true;
-    return p.variantDetails.every((v) => v.inventory <= 0);
-  }
-  return (p.quantity ?? 0) <= 0;
-};
+export const isProductOutOfStock = (p: ProductCardData) => isOutOfStock(p);
 
 interface ProductCardProps {
   product: ProductCardData;
@@ -47,7 +40,7 @@ export default function ProductCard({
 
   const body = (
     <>
-      <div className="relative aspect-[3/4] overflow-hidden bg-stone-100">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-stone-100">
         {product.images?.[0] ? (
           <Image
             src={product.images[0]}
@@ -66,7 +59,7 @@ export default function ProductCard({
           </div>
         )}
         {outOfStock && (
-          <span className="absolute top-2 left-2 bg-white px-2 py-1 text-xs text-ink">
+          <span className="absolute top-2.5 left-2.5 rounded-full bg-white/95 px-2.5 py-1 text-xs text-ink">
             Sold out
           </span>
         )}

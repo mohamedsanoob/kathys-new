@@ -1,4 +1,5 @@
 import { auth, db } from "@/firebase/config";
+import { isOutOfStock } from "@/lib/format";
 import {
   collection,
   doc,
@@ -322,7 +323,7 @@ export const getCollectionsWithProducts = async (): Promise<
     description: string;
     products: Product[];
   }[]
-> => withCache("collectionsWithProducts:v7", 5 * 60 * 1000, async () => {
+> => withCache("collectionsWithProducts:v8", 5 * 60 * 1000, async () => {
   const mapCat = (docSnap: { id: string; data: () => Record<string, any> }) => {
     const data = docSnap.data();
     return {
@@ -398,14 +399,14 @@ export const getCollectionsWithProducts = async (): Promise<
                 ),
                 where("active", "==", true),
                 orderBy("position", "asc"),
-                limit(4)
+                limit(12)
               )
             );
           }
         )
       );
 
-      const products: Product[] = [
+      const pool: Product[] = [
         ...new Map(
           snaps
             .flatMap((s) => s.docs)
@@ -439,8 +440,14 @@ export const getCollectionsWithProducts = async (): Promise<
             })
         ).values(),
       ]
-        .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
-        .slice(0, 4);
+        .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+
+      // Mirror the server query: in-stock first, sold-out only to fill a row.
+      const inStock = pool.filter((p) => !isOutOfStock(p));
+      const products =
+        inStock.length >= 4
+          ? inStock.slice(0, 8)
+          : [...inStock, ...pool.filter((p) => isOutOfStock(p))].slice(0, 4);
 
       return {
         id: category?.id,

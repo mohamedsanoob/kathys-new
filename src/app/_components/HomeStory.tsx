@@ -11,7 +11,7 @@ export default function HomeStory() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <div className="lg:col-span-6 grid grid-cols-[1.15fr_1fr] gap-3 sm:gap-5 items-start">
           <figure>
-            <div className="relative aspect-[3/5] overflow-hidden bg-stone-100">
+            <div className="relative aspect-[3/5] overflow-hidden rounded-2xl bg-stone-100">
               <Image
                 src={blackKurtaFull}
                 alt="Girl in a black pleated kurta with an embroidered neckline, standing by the counter at Kathy's Clothing Store"
@@ -26,7 +26,7 @@ export default function HomeStory() {
             </figcaption>
           </figure>
           <figure className="mt-12 sm:mt-24">
-            <div className="relative aspect-[3/4] overflow-hidden bg-stone-100">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-stone-100">
               <Image
                 src={pinkKurta}
                 alt="Girl in a rani pink gathered kurta with floral hand embroidery on the yoke and cuffs"
