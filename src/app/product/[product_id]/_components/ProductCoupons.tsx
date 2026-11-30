@@ -104,8 +104,11 @@ const ProductCoupons = ({
 
   const applicableCount = coupons.filter((c) => c.applicable).length;
 
+  // Nothing to offer → don't take up space on the product page.
+  if (!loading && !error && coupons.length === 0) return null;
+
   return (
-    <div className="mb-6 w-full rounded-2xl border border-ink/10 overflow-hidden bg-white">
+    <div className="mb-6 w-full rounded-lg border border-ink/10 overflow-hidden bg-white">
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}

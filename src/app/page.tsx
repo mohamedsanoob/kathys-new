@@ -42,10 +42,10 @@ function CategoriesSkeleton() {
       <div className="pt-10 md:pt-14 border-t border-ink/10 mb-8">
         <div className="h-8 w-56 bg-stone-200" />
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9">
+      <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-2.5 gap-y-5 sm:gap-x-5 sm:gap-y-9">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i}>
-            <div className="aspect-[3/4] rounded-2xl bg-stone-100" />
+            <div className="aspect-[3/4] rounded-lg bg-stone-100" />
             <div className="mt-3 h-4 w-2/3 bg-stone-100" />
           </div>
         ))}

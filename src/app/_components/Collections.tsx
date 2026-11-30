@@ -124,7 +124,7 @@ const Collections = ({
       {categoriesWithProducts
         ?.filter((category) => !category?.isSubcategory && category.products?.length > 0)
         .map((category, index) => (
-          <section key={category.id} className="mb-16 md:mb-24">
+          <section key={category.id} className="mb-10 md:mb-14">
             <CategoryCouponPromo
               categoryId={category.id}
               variant="banner"

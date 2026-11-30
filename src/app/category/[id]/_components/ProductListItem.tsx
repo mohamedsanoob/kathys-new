@@ -41,7 +41,7 @@ const ProductListItem = ({
       <div className="flex flex-col md:flex-row gap-4 md:gap-8">
         <Link
           href={outOfStock ? '#' : "/product/" + product.id}
-          className={`w-full md:w-60 relative aspect-square md:h-80 flex-shrink-0 bg-stone-100 overflow-hidden rounded-2xl ${outOfStock ? 'cursor-not-allowed' : ''}`}
+          className={`w-full md:w-60 relative aspect-square md:h-80 flex-shrink-0 bg-stone-100 overflow-hidden rounded-lg ${outOfStock ? 'cursor-not-allowed' : ''}`}
           aria-disabled={outOfStock}
           onClick={() => {
             if (!outOfStock && categoryId) {

@@ -1,5 +1,5 @@
 "use client";
-import { Heart, Share, X, Loader2, MessageCircle, Truck, Store } from "lucide-react";
+import { Heart, Share, X, Loader2, MessageCircle, Truck } from "lucide-react";
 import { titleCase, formatINR } from "@/lib/format";
 import { whatsappLink } from "@/lib/site";
 import { useState, useCallback, useEffect } from "react";
@@ -751,12 +751,6 @@ const ShowShareModal = ({ product, setShowShareModal }: { product: Product, setS
         <li className="flex items-start gap-3 py-3.5">
           <Truck className="h-[18px] w-[18px] mt-0.5 shrink-0 text-mist" strokeWidth={1.5} aria-hidden />
           <span className="text-ink">Dispatched in 1 to 2 business days. Delivered across India in 3 to 5 business days.</span>
-        </li>
-        <li className="flex items-start gap-3 py-3.5">
-          <Store className="h-[18px] w-[18px] mt-0.5 shrink-0 text-mist" strokeWidth={1.5} aria-hidden />
-          <span className="text-ink">
-            Size and colour exchanges within 7 days. Or see it first at our Alappuzha or Kochi store.
-          </span>
         </li>
       </ul>
 

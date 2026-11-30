@@ -1,148 +1,257 @@
 "use client";
 import Image from "next/image";
-import { useState, useEffect } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import SwiperCore from "swiper";
-import "swiper/css";
-import "swiper/css/free-mode";
-import "swiper/css/navigation";
-import "swiper/css/thumbs";
-import { FreeMode, Navigation, Thumbs } from "swiper/modules";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, X, Maximize2 } from "lucide-react";
 
 interface ProductImageProps {
   images: string[];
   name?: string;
 }
 
-const ProductImage: React.FC<ProductImageProps> = ({ images, name = "Product" }) => {
-  const [thumbsSwiper, setThumbsSwiper] = useState<SwiperCore | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [zoom, setZoom] = useState(false);
-  const [position, setPosition] = useState({ x: 50, y: 50 });
-  const [isMobile, setIsMobile] = useState(false);
-  const [loadedImages, setLoadedImages] = useState<{ [key: number]: boolean }>({});
+// Product gallery.
+// Desktop: vertical thumbnail strip + main photo with hover zoom; click to
+// open full screen. Mobile: swipeable scroll-snap track with a counter;
+// tap to open full screen. Full screen supports arrows, Esc and swipe.
+const ProductImage: React.FC<ProductImageProps> = ({ images = [], name = "Product" }) => {
+  const photos = images.filter(Boolean);
+  const [active, setActive] = useState(0);
+  const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
+  const [lightbox, setLightbox] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const count = photos.length;
 
+  const go = useCallback(
+    (i: number) => setActive(((i % count) + count) % count),
+    [count]
+  );
+
+  // Keep the mobile track in sync when the index changes from elsewhere.
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+    const el = trackRef.current;
+    if (!el) return;
+    const target = active * el.clientWidth;
+    if (Math.abs(el.scrollLeft - target) > 4) el.scrollTo({ left: target, behavior: "smooth" });
+  }, [active]);
 
-  if (!images?.length)
+  // Lightbox keyboard + scroll lock.
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(false);
+      if (e.key === "ArrowRight") go(active + 1);
+      if (e.key === "ArrowLeft") go(active - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightbox, active, go]);
+
+  if (!count) {
     return (
-      <div className="aspect-[3/4] bg-stone-100 flex items-center justify-center text-sm text-mist">
+      <div className="aspect-[4/5] rounded-lg bg-stone-100 flex items-center justify-center text-sm text-mist">
         No photo yet
       </div>
     );
+  }
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!zoom || isMobile) return;
-    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - left) / width) * 100;
-    const y = ((e.clientY - top) / height) * 100;
-    setPosition({
-      x: Math.max(0, Math.min(100, x)),
-      y: Math.max(0, Math.min(100, y)),
-    });
-  };
-
-  const handleImageLoad = (index: number) => {
-    setLoadedImages((prev) => ({ ...prev, [index]: true }));
-  };
+  const alt = (i: number) => `${name}, photo ${i + 1} of ${count}`;
 
   return (
-    <div className="w-full flex flex-col gap-3">
-      {/* Main slider */}
-      <Swiper
-        loop={images.length > 2}
-        spaceBetween={10}
-        centeredSlides
-        navigation
-        thumbs={{ swiper: thumbsSwiper }}
-        modules={[FreeMode, Navigation, Thumbs]}
-        className="mySwiper2 bg-stone-50 md:rounded-2xl overflow-hidden"
-        onSwiper={(swiper) => {
-          setActiveIndex(swiper.realIndex);
-        }}
-        onSlideChange={(swiper) => {
-          setActiveIndex(swiper.realIndex);
-          setZoom(false);
-          setPosition({ x: 50, y: 50 });
-        }}
-      >
-        {images?.map((src, idx) => {
-          const isActive = idx === activeIndex;
-          return (
-            <SwiperSlide key={idx}>
-              <div
-                className="relative w-full h-full"
-                style={{ transform: isActive && zoom ? undefined : "scale(1)" }}
-                onMouseEnter={() => isActive && !isMobile && setZoom(true)}
-                onMouseLeave={() => isActive && !isMobile && setZoom(false)}
-                onMouseMove={isActive ? handleMouseMove : undefined}
-              >
-                {!loadedImages[idx] && (
-                  <div className="absolute inset-0 bg-gray-200 animate-pulse z-0" />
-                )}
-          <Image
-  src={src}
-  alt={`${name}, photo ${idx + 1} of ${images.length}`}
-  width={800}  // Optimal max width for high-res displays
-  height={1400}  // Base height that maintains aspect ratio
-  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 800px" // Responsive breakpoints
-  className="w-full h-auto max-h-[78vh] max-w-full object-contain mx-auto z-10"
-  style={{
-    transform: isActive && !isMobile && zoom ? "scale(2.4)" : "scale(1)",
-    transformOrigin: `${position.x}% ${position.y}%`,
-    transition: "transform 0.1s ease-out, opacity 0.3s ease-in-out",
-    opacity: loadedImages[idx] ? 1 : 0,
-  }}
-  priority={idx === 0}
-  loading={idx > 2 ? "lazy" : "eager"}
-  quality={80}  // Slightly higher quality for zoom capability
-  onLoadingComplete={() => handleImageLoad(idx)}
-/>
-              </div>
-            </SwiperSlide>
-          );
-        })}
-      </Swiper>
-
-      {/* Thumbnails */}
-      <Swiper
-        onSwiper={setThumbsSwiper}
-        spaceBetween={4}
-        slidesPerView={4}
-        watchSlidesProgress
-        modules={[FreeMode, Navigation, Thumbs]}
-        className="mySwiper px-4 md:px-0"
-      >
-        {images?.map((src, idx) => (
-          <SwiperSlide key={idx} className="w-10">
-            <div
-              className="relative overflow-hidden rounded-lg bg-stone-100 cursor-pointer"
-              style={{ width: 72, height: 96 }}
+    <>
+      {/* ── Mobile: swipe track ───────────────────────────── */}
+      <div className="md:hidden relative">
+        <div
+          ref={trackRef}
+          className="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            const i = Math.round(el.scrollLeft / el.clientWidth);
+            if (i !== active) setActive(i);
+          }}
+        >
+          {photos.map((src, i) => (
+            <button
+              key={src + i}
+              type="button"
+              onClick={() => setLightbox(true)}
+              className="relative aspect-[4/5] w-full shrink-0 snap-center bg-stone-100"
+              aria-label={`Open ${alt(i)} full screen`}
             >
-              {!loadedImages[idx] && (
-                <div className="absolute inset-0 bg-gray-200 animate-pulse z-0" />
-              )}
               <Image
                 src={src}
-                alt=""
+                alt={alt(i)}
                 fill
-                className="z-10 object-cover"
-                style={{
-                  opacity: loadedImages[idx] ? 1 : 0,
-                  transition: "opacity 0.3s ease-in-out",
-                }}
-                onLoadingComplete={() => handleImageLoad(idx)}
+                sizes="100vw"
+                priority={i === 0}
+                quality={75}
+                className="object-contain"
               />
+            </button>
+          ))}
+        </div>
+        {count > 1 && (
+          <>
+            <span className="absolute top-3 right-3 rounded-full bg-white/90 px-2.5 py-1 text-xs text-ink">
+              {active + 1} / {count}
+            </span>
+            <div className="mt-3 flex justify-center gap-1.5" aria-hidden>
+              {photos.map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    i === active ? "w-5 bg-ink" : "w-1.5 bg-ink/25"
+                  }`}
+                />
+              ))}
             </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-    </div>
+          </>
+        )}
+      </div>
+
+      {/* ── Desktop: thumbnails + main ────────────────────── */}
+      <div className="hidden md:flex gap-4">
+        {count > 1 && (
+          <ul className="flex flex-col gap-3 w-[72px] shrink-0 max-h-[78vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {photos.map((src, i) => (
+              <li key={src + i}>
+                <button
+                  type="button"
+                  onClick={() => setActive(i)}
+                  onMouseEnter={() => setActive(i)}
+                  aria-label={`Show photo ${i + 1}`}
+                  aria-current={i === active}
+                  className={`relative block w-[72px] aspect-[3/4] overflow-hidden rounded-md bg-stone-100 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                    i === active ? "ring-1 ring-ink ring-offset-2" : "opacity-70 hover:opacity-100"
+                  }`}
+                >
+                  <Image src={src} alt="" fill sizes="72px" quality={50} className="object-cover" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="relative flex-1 min-w-0">
+          <button
+            type="button"
+            onClick={() => setLightbox(true)}
+            onMouseMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              setZoom({
+                x: ((e.clientX - r.left) / r.width) * 100,
+                y: ((e.clientY - r.top) / r.height) * 100,
+              });
+            }}
+            onMouseLeave={() => setZoom(null)}
+            aria-label={`Open ${alt(active)} full screen`}
+            className="group relative block w-full aspect-[4/5] max-h-[78vh] overflow-hidden rounded-lg bg-stone-100 cursor-zoom-in"
+          >
+            {photos.map((src, i) => (
+              <Image
+                key={src + i}
+                src={src}
+                alt={alt(i)}
+                fill
+                sizes="(max-width: 1024px) 55vw, 640px"
+                priority={i === 0}
+                quality={80}
+                className={`object-contain transition-opacity duration-300 ${
+                  i === active ? "opacity-100" : "opacity-0"
+                }`}
+                style={
+                  i === active && zoom
+                    ? { transform: "scale(2)", transformOrigin: `${zoom.x}% ${zoom.y}%` }
+                    : undefined
+                }
+              />
+            ))}
+            <span className="pointer-events-none absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 transition-opacity group-hover:opacity-100">
+              <Maximize2 className="h-4 w-4" strokeWidth={1.5} />
+            </span>
+          </button>
+
+          {count > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => go(active - 1)}
+                aria-label="Previous photo"
+                className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-ink"
+              >
+                <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(active + 1)}
+                aria-label="Next photo"
+                className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-ink"
+              >
+                <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* ── Full-screen viewer ────────────────────────────── */}
+      {lightbox && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${name} photos`}
+          className="fixed inset-0 z-50 bg-[#141211]/95 flex items-center justify-center"
+          onClick={() => setLightbox(false)}
+          onTouchStart={(e) => ((e.currentTarget as HTMLDivElement).dataset.x = String(e.touches[0].clientX))}
+          onTouchEnd={(e) => {
+            const start = Number((e.currentTarget as HTMLDivElement).dataset.x || 0);
+            const dx = e.changedTouches[0].clientX - start;
+            if (Math.abs(dx) > 50) go(active + (dx < 0 ? 1 : -1));
+          }}
+        >
+          <div className="relative h-[86vh] w-[92vw] max-w-[1000px]" onClick={(e) => e.stopPropagation()}>
+            <Image
+              src={photos[active]}
+              alt={alt(active)}
+              fill
+              sizes="92vw"
+              quality={90}
+              className="object-contain"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => setLightbox(false)}
+            aria-label="Close"
+            autoFocus
+            className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          {count > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); go(active - 1); }}
+                aria-label="Previous photo"
+                className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+              >
+                <ChevronLeft className="h-6 w-6" strokeWidth={1.5} />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); go(active + 1); }}
+                aria-label="Next photo"
+                className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+              >
+                <ChevronRight className="h-6 w-6" strokeWidth={1.5} />
+              </button>
+              <span className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-3 py-1 text-sm text-white">
+                {active + 1} / {count}
+              </span>
+            </>
+          )}
+        </div>
+      )}
+    </>
   );
 };
 

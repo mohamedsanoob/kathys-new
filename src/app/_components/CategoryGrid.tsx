@@ -27,7 +27,7 @@ export default function CategoryGrid({
   const topLevel = categories.filter((c) => !c?.isSubcategory);
 
   return (
-    <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9">
+    <ul className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-2.5 gap-y-5 sm:gap-x-5 sm:gap-y-9">
       {topLevel.map((category, i) => {
         const name = titleCase(category.categoryName);
         return (
@@ -40,14 +40,14 @@ export default function CategoryGrid({
               prefetch={true}
               onClick={() => clearCategoryScrollRestore()}
             >
-              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-stone-100">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-stone-100">
                 {category.images?.[0] ? (
                   <Image
                     src={category.images[0]}
                     alt=""
                     fill
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 210px"
+                    sizes="(max-width: 768px) 33vw, (max-width: 1024px) 25vw, 210px"
                     priority={i < priorityCount}
                     quality={60}
                   />
@@ -57,7 +57,7 @@ export default function CategoryGrid({
                   </div>
                 )}
               </div>
-              <h3 className="mt-3 text-[15px] leading-snug text-ink group-hover:underline underline-offset-4 decoration-ink/40">
+              <h3 className="mt-2 sm:mt-3 text-[13px] sm:text-[15px] leading-snug text-ink group-hover:underline underline-offset-4 decoration-ink/40">
                 {name}
               </h3>
             </Link>

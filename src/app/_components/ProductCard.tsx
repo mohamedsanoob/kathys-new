@@ -74,7 +74,7 @@ export default function ProductCard({
 
   const media = (
     <div
-      className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-stone-100"
+      className="relative aspect-[3/4] overflow-hidden rounded-lg bg-stone-100"
       onPointerEnter={(e) => multi && e.pointerType === "mouse" && setArmed(true)}
       onPointerMove={handleMove}
       onPointerLeave={() => setActive(0)}
@@ -142,7 +142,7 @@ export default function ProductCard({
 
       {/* Hover details panel (pointer devices only; Tailwind v4 hover = @media(hover:hover)) */}
       {!outOfStock && (
-        <div className="pointer-events-none absolute inset-x-2 bottom-2 translate-y-3 rounded-xl bg-white/95 px-3 py-2.5 opacity-0 shadow-[0_6px_24px_-8px_rgba(29,27,26,0.35)] backdrop-blur-sm transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">
+        <div className="pointer-events-none absolute inset-x-2 bottom-2 translate-y-3 rounded-md bg-white/95 px-3 py-2.5 opacity-0 shadow-[0_6px_24px_-8px_rgba(29,27,26,0.35)] backdrop-blur-sm transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">
           {shownOptions.length > 0 ? (
             <>
               <p className="text-[11px] text-mist">

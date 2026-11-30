@@ -7,11 +7,11 @@ import pinkKurta from "../../../public/home/pink-kurta.jpg";
 // "Two stores" section — replaces the old stock-photo + placeholder-review block.
 export default function HomeStory() {
   return (
-    <section className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <section className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 md:pb-24">
+      <div className="pt-10 md:pt-14 border-t border-ink/10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <div className="lg:col-span-6 grid grid-cols-[1.15fr_1fr] gap-3 sm:gap-5 items-start">
           <figure>
-            <div className="relative aspect-[3/5] overflow-hidden rounded-2xl bg-stone-100">
+            <div className="relative aspect-[3/5] overflow-hidden rounded-lg bg-stone-100">
               <Image
                 src={blackKurtaFull}
                 alt="Girl in a black pleated kurta with an embroidered neckline, standing by the counter at Kathy's Clothing Store"
@@ -26,7 +26,7 @@ export default function HomeStory() {
             </figcaption>
           </figure>
           <figure className="mt-12 sm:mt-24">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-stone-100">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-stone-100">
               <Image
                 src={pinkKurta}
                 alt="Girl in a rani pink gathered kurta with floral hand embroidery on the yoke and cuffs"

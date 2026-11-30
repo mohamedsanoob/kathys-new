@@ -53,7 +53,7 @@ const RelatedProducts = ({
       {loading ? (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-8 sm:gap-x-5 animate-pulse" aria-hidden>
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="aspect-[3/4] rounded-2xl bg-stone-100" />
+            <div key={i} className="aspect-[3/4] rounded-lg bg-stone-100" />
           ))}
         </div>
       ) : (
